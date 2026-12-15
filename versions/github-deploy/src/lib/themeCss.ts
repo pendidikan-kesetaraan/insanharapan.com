@@ -1,20 +1,20 @@
 import type { BodyFontOption, DisplayFontOption, ThemeTokens } from '@/types/site';
 
 const DISPLAY_FONT_STACKS: Record<DisplayFontOption, string> = {
-  'Playfair Display': "var(--font-playfair), 'Playfair Display', Georgia, serif",
-  'Cormorant Garamond': "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
-  Lora: "var(--font-lora), 'Lora', Georgia, serif",
-  Montserrat: "var(--font-montserrat), 'Montserrat', system-ui, sans-serif",
-  Poppins: "var(--font-poppins), 'Poppins', system-ui, sans-serif",
-  'Plus Jakarta Sans': "var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif",
+  'Playfair Display': "'Playfair Display', Georgia, serif",
+  'Cormorant Garamond': "'Cormorant Garamond', Georgia, serif",
+  Lora: "'Lora', Georgia, serif",
+  Montserrat: "'Montserrat', system-ui, sans-serif",
+  Poppins: "'Poppins', system-ui, sans-serif",
+  'Plus Jakarta Sans': "'Plus Jakarta Sans', system-ui, sans-serif",
 };
 
 const BODY_FONT_STACKS: Record<BodyFontOption, string> = {
-  'Plus Jakarta Sans': "var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif",
-  Inter: "var(--font-inter), 'Inter', system-ui, sans-serif",
-  'DM Sans': "var(--font-dmsans), 'DM Sans', system-ui, sans-serif",
-  Poppins: "var(--font-poppins), 'Poppins', system-ui, sans-serif",
-  'Nunito Sans': "var(--font-nunito), 'Nunito Sans', system-ui, sans-serif",
+  'Plus Jakarta Sans': "'Plus Jakarta Sans', system-ui, sans-serif",
+  Inter: "'Inter', system-ui, sans-serif",
+  'DM Sans': "'DM Sans', system-ui, sans-serif",
+  Poppins: "'Poppins', system-ui, sans-serif",
+  'Nunito Sans': "'Nunito Sans', system-ui, sans-serif",
 };
 
 function hexToRgbChannels(hex: string): string {

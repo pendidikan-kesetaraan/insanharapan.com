@@ -21,21 +21,21 @@ interface ColorField {
   unit?: string;
 }
 
-const DISPLAY_FONTS: { value: DisplayFontOption; tag: string; sample: string; varName: string }[] = [
-  { value: 'Playfair Display', tag: 'Luxury Editorial Serif', sample: 'Insan Harapan', varName: 'var(--font-playfair)' },
-  { value: 'Cormorant Garamond', tag: 'High-Prestige Serif', sample: 'Insan Harapan', varName: 'var(--font-cormorant)' },
-  { value: 'Lora', tag: 'Warm Academic Serif', sample: 'Insan Harapan', varName: 'var(--font-lora)' },
-  { value: 'Montserrat', tag: 'Bold Modern Geometric', sample: 'Insan Harapan', varName: 'var(--font-montserrat)' },
-  { value: 'Poppins', tag: 'Friendly Contemporary', sample: 'Insan Harapan', varName: 'var(--font-poppins)' },
-  { value: 'Plus Jakarta Sans', tag: 'Clean Modern Sans', sample: 'Insan Harapan', varName: 'var(--font-jakarta)' },
+const DISPLAY_FONTS: { value: DisplayFontOption; tag: string; sample: string; family: string }[] = [
+  { value: 'Playfair Display', tag: 'Luxury Editorial Serif', sample: 'Insan Harapan', family: "'Playfair Display', Georgia, serif" },
+  { value: 'Cormorant Garamond', tag: 'High-Prestige Serif', sample: 'Insan Harapan', family: "'Cormorant Garamond', Georgia, serif" },
+  { value: 'Lora', tag: 'Warm Academic Serif', sample: 'Insan Harapan', family: "'Lora', Georgia, serif" },
+  { value: 'Montserrat', tag: 'Bold Modern Geometric', sample: 'Insan Harapan', family: "'Montserrat', sans-serif" },
+  { value: 'Poppins', tag: 'Friendly Contemporary', sample: 'Insan Harapan', family: "'Poppins', sans-serif" },
+  { value: 'Plus Jakarta Sans', tag: 'Clean Modern Sans', sample: 'Insan Harapan', family: "'Plus Jakarta Sans', sans-serif" },
 ];
 
-const BODY_FONTS: { value: BodyFontOption; tag: string; varName: string }[] = [
-  { value: 'Plus Jakarta Sans', tag: 'Modern & Tajam (Default)', varName: 'var(--font-jakarta)' },
-  { value: 'Inter', tag: 'Sangat Bersih di Mobile', varName: 'var(--font-inter)' },
-  { value: 'DM Sans', tag: 'Elegan & Ringan', varName: 'var(--font-dmsans)' },
-  { value: 'Poppins', tag: 'Modern & Bulat Ramah', varName: 'var(--font-poppins)' },
-  { value: 'Nunito Sans', tag: 'Hangat & Mudah Dibaca', varName: 'var(--font-nunito)' },
+const BODY_FONTS: { value: BodyFontOption; tag: string; family: string }[] = [
+  { value: 'Plus Jakarta Sans', tag: 'Modern & Tajam (Default)', family: "'Plus Jakarta Sans', sans-serif" },
+  { value: 'Inter', tag: 'Sangat Bersih di Mobile', family: "'Inter', sans-serif" },
+  { value: 'DM Sans', tag: 'Elegan & Ringan', family: "'DM Sans', sans-serif" },
+  { value: 'Poppins', tag: 'Modern & Bulat Ramah', family: "'Poppins', sans-serif" },
+  { value: 'Nunito Sans', tag: 'Hangat & Mudah Dibaca', family: "'Nunito Sans', sans-serif" },
 ];
 
 const COLOR_GROUPS: { id: string; title: string; subtitle: string; fields: ColorField[] }[] = [
@@ -287,7 +287,7 @@ export function ThemeCustomizerTab() {
                   </div>
                   <div
                     className="mt-1 text-lg font-bold text-[#0B1F3A]"
-                    style={{ fontFamily: `${f.varName}, serif` }}
+                    style={{ fontFamily: f.family }}
                   >
                     {f.sample}
                   </div>
@@ -320,7 +320,7 @@ export function ThemeCustomizerTab() {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className="text-xs font-bold text-slate-900"
-                      style={{ fontFamily: `${f.varName}, sans-serif` }}
+                      style={{ fontFamily: f.family }}
                     >
                       {f.value}
                     </span>
@@ -332,7 +332,7 @@ export function ThemeCustomizerTab() {
                   </div>
                   <p
                     className="mt-1 text-[11px] text-slate-600"
-                    style={{ fontFamily: `${f.varName}, sans-serif` }}
+                    style={{ fontFamily: f.family }}
                   >
                     Kelas Belajar Online Kejar Paket A, B, dan C — {f.tag}
                   </p>
