@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.production.local
+*.log
+.DS_Store
+storage/uploads/*
+!storage/uploads/.gitkeep
+prisma/*.db
+prisma/*.db-journal

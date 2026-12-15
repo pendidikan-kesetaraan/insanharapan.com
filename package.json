@@ -1,0 +1,16 @@
+{
+  "name": "insanharapan-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Insan Harapan Indonesia — Luxury Landing Page, Portal Pendaftaran Siswa & Full Visual Admin CMS (Dual Version: GitHub + VPS Cloud)",
+  "scripts": {
+    "install:github": "npm --prefix versions/github-deploy install",
+    "install:vps": "npm --prefix versions/vps-cloud install",
+    "install:all": "npm run install:github && npm run install:vps",
+    "dev:github": "npm --prefix versions/github-deploy run dev",
+    "dev:vps": "npm --prefix versions/vps-cloud run dev",
+    "build:github": "npm --prefix versions/github-deploy run build",
+    "build:vps": "npm --prefix versions/vps-cloud run build",
+    "build:all": "npm run build:github && npm run build:vps"
+  }
+}

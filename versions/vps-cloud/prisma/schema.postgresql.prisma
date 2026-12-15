@@ -1,0 +1,75 @@
+// Production PostgreSQL Prisma schema for Docker Compose / Managed Postgres VPS deployment
+// To use PostgreSQL: copy this file over prisma/schema.prisma and set DATABASE_URL="postgresql://..."
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String   @default("Administrator")
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteConfigRecord {
+  id        String   @id @default("main")
+  payload   String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model ArticleRecord {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  category        String
+  excerpt         String   @db.Text
+  contentHtml     String   @db.Text
+  coverImage      String   @default("")
+  coverAlt        String   @default("")
+  author          String   @default("Tim Akademik Insan Harapan")
+  status          String   @default("published")
+  publishedAt     String
+  metaTitle       String   @default("")
+  metaDescription String   @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model RegistrationRecord {
+  id               String   @id @default(cuid())
+  registrationCode String   @unique
+  namaLengkap      String
+  gender           String
+  jenjangPaket     String
+  tempatLahir      String
+  tanggalLahir     String
+  nik              String
+  nomorWhatsapp    String
+  email            String
+  provinsiNama     String
+  kotaNama         String
+  status           String   @default("Menunggu Verifikasi")
+  adminNotes       String   @db.Text
+  payload          String   @db.Text
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model UploadedFileRecord {
+  id         String   @id @default(cuid())
+  storedName String   @unique
+  origName   String
+  mimeType   String
+  size       Int
+  category   String   @default("document")
+  alt        String   @default("")
+  createdAt  DateTime @default(now())
+}
