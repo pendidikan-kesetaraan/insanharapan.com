@@ -22,6 +22,7 @@ const SECTION_LABELS: Record<SectionKey, string> = {
   facilities: 'Fasilitas yang Didapat',
   testimonials: 'Apa Kata Mereka? (Testimoni)',
   pricing: 'Biaya Investasi Pendidikan',
+  qris: 'Panduan Pembayaran QRIS',
   articles: 'Artikel & Panduan Kesetaraan',
   faq: 'FAQ (Pertanyaan Umum)',
 };

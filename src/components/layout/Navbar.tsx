@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { GraduationCap, Menu, ShieldCheck, UserCircle2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
 import { trackConversionEvent } from '@/lib/tracking';
+import { SmartLink } from '@/components/ui/SmartLink';
 
 export function Navbar() {
   const { config, resolveAssetUrl } = useSite();
@@ -32,7 +32,7 @@ export function Navbar() {
         }}
       >
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="group flex min-w-0 items-center gap-3">
+          <SmartLink href="/" className="group flex min-w-0 items-center gap-3">
             {logoSrc ? (
               <img
                 src={logoSrc}
@@ -65,14 +65,14 @@ export function Navbar() {
                 {config.header.brandSubtitle}
               </div>
             </div>
-          </Link>
+          </SmartLink>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigasi Utama">
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Navigasi Utama">
             {config.header.navItems.map((item) => (
-              <Link
+              <SmartLink
                 key={item.id}
                 href={item.href}
-                className="text-sm font-medium transition-colors duration-200 hover:opacity-100"
+                className="cursor-pointer whitespace-nowrap text-sm font-medium transition-colors duration-200 hover:opacity-100"
                 style={{ color: 'var(--ihi-navbar-link)' }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = 'var(--ihi-navbar-link-hover)';
@@ -82,12 +82,12 @@ export function Navbar() {
                 }}
               >
                 {item.label}
-              </Link>
+              </SmartLink>
             ))}
           </nav>
 
           <div className="hidden items-center gap-2.5 lg:flex">
-            <Link
+            <SmartLink
               href="/portal-siswa"
               className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all duration-200 hover:opacity-90"
               style={{
@@ -98,8 +98,8 @@ export function Navbar() {
             >
               <UserCircle2 className="h-4 w-4" />
               {config.header.portalButtonLabel}
-            </Link>
-            <Link
+            </SmartLink>
+            <SmartLink
               href={config.header.ctaButtonHref}
               onClick={() => trackConversionEvent('InitiateCheckout', { source: 'navbar_cta' })}
               className="inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-bold tracking-wide shadow-sm transition-all duration-200 hover:-translate-y-0.5"
@@ -116,8 +116,8 @@ export function Navbar() {
               }}
             >
               {config.header.ctaButtonLabel}
-            </Link>
-            <Link
+            </SmartLink>
+            <SmartLink
               href="/admin"
               title="Dashboard Admin"
               aria-label="Dashboard Admin"
@@ -129,7 +129,7 @@ export function Navbar() {
               }}
             >
               <ShieldCheck className="h-4 w-4" />
-            </Link>
+            </SmartLink>
           </div>
 
           <button
@@ -187,36 +187,36 @@ export function Navbar() {
 
                 <div className="flex flex-col gap-1.5">
                   {config.header.navItems.map((item) => (
-                    <Link
+                    <SmartLink
                       key={item.id}
                       href={item.href}
                       onClick={() => setDrawerOpen(false)}
                       className="rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-white/10"
                     >
                       {item.label}
-                    </Link>
+                    </SmartLink>
                   ))}
-                  <Link
+                  <SmartLink
                     href="/portal-siswa"
                     onClick={() => setDrawerOpen(false)}
                     className="mt-2 flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold"
                   >
                     <UserCircle2 className="h-4 w-4" />
                     {config.header.portalButtonLabel}
-                  </Link>
-                  <Link
+                  </SmartLink>
+                  <SmartLink
                     href="/admin"
                     onClick={() => setDrawerOpen(false)}
                     className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm opacity-80"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     Dashboard Admin
-                  </Link>
+                  </SmartLink>
                 </div>
               </div>
 
               <div className="space-y-3 border-t border-white/10 pt-5">
-                <Link
+                <SmartLink
                   href={config.header.ctaButtonHref}
                   onClick={() => {
                     setDrawerOpen(false);
@@ -229,7 +229,7 @@ export function Navbar() {
                   }}
                 >
                   {config.header.ctaButtonLabel}
-                </Link>
+                </SmartLink>
               </div>
             </motion.aside>
           </div>

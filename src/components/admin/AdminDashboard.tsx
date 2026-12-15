@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import {
+  Columns2,
   ExternalLink,
   FileEdit,
   FileText,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { activeAdapter } from '@/lib/activeAdapter';
 import { useSite } from '@/context/SiteContext';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { AdminLogin } from './AdminLogin';
 import { OverviewTab } from './OverviewTab';
 import { RegistrationsTab } from './RegistrationsTab';
@@ -26,6 +27,7 @@ import { ContentEditorTab } from './ContentEditorTab';
 import { MediaManagerTab } from './MediaManagerTab';
 import { ArticlesManagerTab } from './ArticlesManagerTab';
 import { SettingsBackupTab } from './SettingsBackupTab';
+import { AdminLivePreviewPane } from './AdminLivePreviewPane';
 
 type AdminTab =
   | 'overview'
@@ -36,11 +38,13 @@ type AdminTab =
   | 'articles'
   | 'settings';
 
+const VISUAL_EDIT_TABS: AdminTab[] = ['theme', 'content', 'media', 'settings'];
+
 const NAV_ITEMS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Ringkasan', icon: LayoutDashboard },
   { id: 'registrations', label: 'Data Pendaftar & Berkas', icon: Users },
-  { id: 'theme', label: 'Warna & Desain (Semua Elemen)', icon: Palette },
-  { id: 'content', label: 'Edit Teks & Header', icon: FileEdit },
+  { id: 'theme', label: 'Warna, Font & Desain', icon: Palette },
+  { id: 'content', label: 'Edit Teks, Header & QRIS', icon: FileEdit },
   { id: 'media', label: 'Galeri & Ubah Gambar', icon: ImageIcon },
   { id: 'articles', label: 'Manajemen Artikel', icon: FileText },
   { id: 'settings', label: 'Layout & Backup JSON', icon: Settings },
@@ -49,8 +53,9 @@ const NAV_ITEMS: { id: AdminTab; label: string; icon: React.ComponentType<{ clas
 export function AdminDashboard() {
   const { refreshAll } = useSite();
   const [authed, setAuthed] = useState<boolean | null>(null);
-  const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [activeTab, setActiveTab] = useState<AdminTab>('theme');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showSplitPreview, setShowSplitPreview] = useState(true);
 
   useEffect(() => {
     activeAdapter.checkAdminSession().then(setAuthed);
@@ -80,12 +85,15 @@ export function AdminDashboard() {
     setAuthed(false);
   };
 
+  const canShowSplitPreview = VISUAL_EDIT_TABS.includes(activeTab);
+  const splitActive = canShowSplitPreview && showSplitPreview;
+
   return (
     <div className="flex min-h-screen bg-slate-100 text-slate-900">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-72 shrink-0 flex-col justify-between bg-[#071428] text-white lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col justify-between bg-[#071428] text-white lg:flex">
         <div>
-          <div className="flex items-center gap-3 border-b border-white/10 px-6 py-5">
+          <div className="flex items-center gap-3 border-b border-white/10 px-5 py-5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#C9A24D]/20 text-[#F3DC9B]">
               <ShieldCheck className="h-5 w-5" />
             </div>
@@ -97,7 +105,7 @@ export function AdminDashboard() {
             </div>
           </div>
 
-          <nav className="space-y-1 p-4">
+          <nav className="space-y-1 p-3">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -106,7 +114,7 @@ export function AdminDashboard() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-xs font-bold transition-colors ${
+                  className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-xs font-bold transition-colors ${
                     isActive
                       ? 'bg-[#C9A24D] text-[#071428]'
                       : 'text-slate-300 hover:bg-white/10 hover:text-white'
@@ -120,14 +128,14 @@ export function AdminDashboard() {
           </nav>
         </div>
 
-        <div className="space-y-2 border-t border-white/10 p-4">
+        <div className="space-y-2 border-t border-white/10 p-3">
           <Link
             href="/"
             target="_blank"
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/15"
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            Lihat Website Live
+            Buka Website Tab Baru
           </Link>
           <button
             type="button"
@@ -193,9 +201,9 @@ export function AdminDashboard() {
         </div>
       ) : null}
 
-      {/* Main Content */}
+      {/* Main Content + Side-by-Side Live Visual Preview */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3.5 shadow-sm sm:px-6">
+        <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-4 py-3 shadow-sm sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -204,12 +212,26 @@ export function AdminDashboard() {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="font-luxury-display text-lg font-bold text-slate-900">
+            <h1 className="font-luxury-display text-base font-bold text-slate-900 sm:text-lg">
               {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
             </h1>
           </div>
 
           <div className="flex items-center gap-2">
+            {canShowSplitPreview ? (
+              <button
+                type="button"
+                onClick={() => setShowSplitPreview((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors ${
+                  showSplitPreview
+                    ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Columns2 className="h-3.5 w-3.5" />
+                Live Preview: {showSplitPreview ? 'ON' : 'OFF'}
+              </button>
+            ) : null}
             <Link
               href="/daftar"
               className="hidden rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 sm:inline-flex"
@@ -218,24 +240,45 @@ export function AdminDashboard() {
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-4 py-2 text-xs font-bold text-[#F3DC9B]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1F3A] px-3.5 py-2 text-xs font-bold text-[#F3DC9B]"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              Preview Situs
+              Lihat Situs
             </Link>
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          {activeTab === 'overview' && (
-            <OverviewTab onNavigateTab={(tab) => setActiveTab(tab as AdminTab)} />
+        <main className="flex-1 p-4 sm:p-5">
+          {splitActive ? (
+            <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+              {/* Left Editor Column */}
+              <div className="min-w-0 xl:col-span-6">
+                {activeTab === 'theme' && <ThemeCustomizerTab />}
+                {activeTab === 'content' && <ContentEditorTab />}
+                {activeTab === 'media' && <MediaManagerTab />}
+                {activeTab === 'settings' && <SettingsBackupTab />}
+              </div>
+
+              {/* Right Sticky Side-by-Side Live Visual Website Preview */}
+              <div className="min-w-0 xl:col-span-6">
+                <div className="xl:sticky xl:top-[76px]">
+                  <AdminLivePreviewPane />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div>
+              {activeTab === 'overview' && (
+                <OverviewTab onNavigateTab={(tab) => setActiveTab(tab as AdminTab)} />
+              )}
+              {activeTab === 'registrations' && <RegistrationsTab />}
+              {activeTab === 'theme' && <ThemeCustomizerTab />}
+              {activeTab === 'content' && <ContentEditorTab />}
+              {activeTab === 'media' && <MediaManagerTab />}
+              {activeTab === 'articles' && <ArticlesManagerTab />}
+              {activeTab === 'settings' && <SettingsBackupTab />}
+            </div>
           )}
-          {activeTab === 'registrations' && <RegistrationsTab />}
-          {activeTab === 'theme' && <ThemeCustomizerTab />}
-          {activeTab === 'content' && <ContentEditorTab />}
-          {activeTab === 'media' && <MediaManagerTab />}
-          {activeTab === 'articles' && <ArticlesManagerTab />}
-          {activeTab === 'settings' && <SettingsBackupTab />}
         </main>
       </div>
     </div>

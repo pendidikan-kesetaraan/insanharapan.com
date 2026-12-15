@@ -16,6 +16,21 @@ export type DocumentFieldKey =
   | 'pasFoto3x4'
   | 'buktiPembayaran';
 
+export type DisplayFontOption =
+  | 'Playfair Display'
+  | 'Cormorant Garamond'
+  | 'Lora'
+  | 'Montserrat'
+  | 'Poppins'
+  | 'Plus Jakarta Sans';
+
+export type BodyFontOption =
+  | 'Plus Jakarta Sans'
+  | 'Inter'
+  | 'DM Sans'
+  | 'Poppins'
+  | 'Nunito Sans';
+
 export interface UploadedFileRef {
   id: string;
   name: string;
@@ -32,14 +47,12 @@ export interface StudentRegistration {
   adminNotes: string;
   createdAt: string;
   updatedAt: string;
-  // Foto Profil (Pas Foto Formal)
   profilePhoto: UploadedFileRef | null;
-  // 17 Biodata Fields
   namaLengkap: string;
   gender: GenderType;
   jenjangPaket: PaketLevel;
   tempatLahir: string;
-  tanggalLahir: string; // YYYY-MM-DD internal, displayed dd/mm/yyyy
+  tanggalLahir: string;
   alamatLengkap: string;
   provinsiId: string;
   provinsiNama: string;
@@ -55,7 +68,6 @@ export interface StudentRegistration {
   tahunLulus: string;
   nomorWhatsapp: string;
   email: string;
-  // 6 Dokumen Persyaratan
   documents: Record<DocumentFieldKey, UploadedFileRef | null>;
 }
 
@@ -96,8 +108,9 @@ export interface ThemeTokens {
   borderColor: string;
   accentGold: string;
   accentGoldHover: string;
-  fontDisplay: 'Playfair Display' | 'Cormorant Garamond' | 'Plus Jakarta Sans';
-  fontSans: 'Plus Jakarta Sans' | 'Inter';
+  fontDisplay: DisplayFontOption;
+  fontSans: BodyFontOption;
+  fontScalePercent: number;
 
   // Header / Navbar
   navbarBg: string;
@@ -134,7 +147,7 @@ export interface ThemeTokens {
   heroGlassBorder: string;
   heroGlassText: string;
 
-  // Cardbox (General Cards)
+  // Cardbox
   cardBg: string;
   cardHoverBg: string;
   cardBorder: string;
@@ -144,14 +157,14 @@ export interface ThemeTokens {
   cardBadgeBg: string;
   cardBadgeText: string;
 
-  // Glass Card (All Glassmorphism surfaces)
+  // Glass Card
   glassCardBg: string;
   glassCardOpacity: number;
   glassCardBlurPx: number;
   glassCardBorder: string;
   glassCardText: string;
 
-  // Header Card & Footer Card (Top/Bottom strips on cards)
+  // Header Card & Footer Card
   headerCardBg: string;
   headerCardText: string;
   headerCardSubtext: string;
@@ -162,7 +175,7 @@ export interface ThemeTokens {
   footerCardBtnBg: string;
   footerCardBtnText: string;
 
-  // Interactive Controls: Buttons, Tabs, FAQ, Form Inputs, Floating WA
+  // Interactive Controls
   primaryBtnBg: string;
   primaryBtnText: string;
   primaryBtnHoverBg: string;
@@ -257,6 +270,21 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface QrisPaymentConfig {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  merchantName: string;
+  nmid: string;
+  amountLabel: string;
+  qrisImageUrl: string;
+  qrisImageAlt: string;
+  supportedApps: string[];
+  steps: string[];
+  note: string;
+  ctaUploadLabel: string;
+}
+
 export type SectionKey =
   | 'hero'
   | 'about'
@@ -265,6 +293,7 @@ export type SectionKey =
   | 'facilities'
   | 'testimonials'
   | 'pricing'
+  | 'qris'
   | 'articles'
   | 'faq';
 
@@ -352,6 +381,7 @@ export interface SiteConfig {
     footnote: string;
     includedItems: string[];
   };
+  qris: QrisPaymentConfig;
   articlesSection: {
     eyebrow: string;
     title: string;
