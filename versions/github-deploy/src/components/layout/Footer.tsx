@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, GraduationCap, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { buildWhatsAppUrl, trackConversionEvent } from '@/lib/tracking';

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CheckCircle2, FileCheck2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
@@ -16,7 +16,7 @@ export function RequirementsSection() {
   return (
     <section
       id="persyaratan"
-      className="py-20 sm:py-24"
+      className="scroll-mt-24 py-20 sm:py-24"
       style={{ backgroundColor: 'var(--ihi-page-bg)' }}
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

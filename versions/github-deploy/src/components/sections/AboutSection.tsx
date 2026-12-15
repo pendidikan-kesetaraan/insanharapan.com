@@ -15,7 +15,7 @@ export function AboutSection() {
   return (
     <section
       id="tentang"
-      className="py-20 sm:py-24"
+      className="scroll-mt-24 py-20 sm:py-24"
       style={{ backgroundColor: 'var(--ihi-page-bg)' }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

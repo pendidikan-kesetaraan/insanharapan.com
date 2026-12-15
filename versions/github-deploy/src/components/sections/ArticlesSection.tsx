@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 
@@ -14,7 +14,7 @@ export function ArticlesSection() {
   return (
     <section
       id="artikel"
-      className="py-20 sm:py-24"
+      className="scroll-mt-24 py-20 sm:py-24"
       style={{ backgroundColor: 'var(--ihi-page-bg)' }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

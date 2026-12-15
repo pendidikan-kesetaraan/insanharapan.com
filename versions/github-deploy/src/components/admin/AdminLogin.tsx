@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowLeft, KeyRound, Loader2, ShieldCheck } from 'lucide-react';
 import { activeAdapter } from '@/lib/activeAdapter';
 

@@ -26,6 +26,7 @@ interface SiteContextValue {
   storageLabel: string;
   adapterMode: 'github' | 'vps';
   resolveAssetUrl: (url: string) => string;
+  setLiveConfig: (next: SiteConfig) => void;
   updateConfig: (next: SiteConfig) => Promise<void>;
   patchConfig: (updater: (prev: SiteConfig) => SiteConfig) => Promise<void>;
   updateThemeToken: <K extends keyof ThemeTokens>(key: K, value: ThemeTokens[K]) => void;
@@ -102,6 +103,11 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     refreshAll();
   }, [refreshAll]);
+
+  const setLiveConfig = useCallback((next: SiteConfig) => {
+    setConfig(next);
+    applyThemeToRoot(next.theme);
+  }, []);
 
   const updateConfig = useCallback(async (next: SiteConfig) => {
     setConfig(next);
@@ -220,6 +226,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         storageLabel: activeAdapter.getStorageLabel(),
         adapterMode: activeAdapter.mode,
         resolveAssetUrl: resolvePublicAsset,
+        setLiveConfig,
         updateConfig,
         patchConfig,
         updateThemeToken,

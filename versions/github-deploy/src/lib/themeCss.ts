@@ -1,4 +1,21 @@
-import type { ThemeTokens } from '@/types/site';
+import type { BodyFontOption, DisplayFontOption, ThemeTokens } from '@/types/site';
+
+const DISPLAY_FONT_STACKS: Record<DisplayFontOption, string> = {
+  'Playfair Display': "var(--font-playfair), 'Playfair Display', Georgia, serif",
+  'Cormorant Garamond': "var(--font-cormorant), 'Cormorant Garamond', Georgia, serif",
+  Lora: "var(--font-lora), 'Lora', Georgia, serif",
+  Montserrat: "var(--font-montserrat), 'Montserrat', system-ui, sans-serif",
+  Poppins: "var(--font-poppins), 'Poppins', system-ui, sans-serif",
+  'Plus Jakarta Sans': "var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif",
+};
+
+const BODY_FONT_STACKS: Record<BodyFontOption, string> = {
+  'Plus Jakarta Sans': "var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif",
+  Inter: "var(--font-inter), 'Inter', system-ui, sans-serif",
+  'DM Sans': "var(--font-dmsans), 'DM Sans', system-ui, sans-serif",
+  Poppins: "var(--font-poppins), 'Poppins', system-ui, sans-serif",
+  'Nunito Sans': "var(--font-nunito), 'Nunito Sans', system-ui, sans-serif",
+};
 
 function hexToRgbChannels(hex: string): string {
   const clean = hex.replace('#', '').trim();
@@ -21,6 +38,7 @@ export function buildThemeCssVariables(t: ThemeTokens): Record<string, string> {
   const navAlpha = Math.max(0.1, Math.min(1, t.navbarOpacity / 100));
   const heroOverlayAlpha = Math.max(0, Math.min(1, t.heroOverlayOpacity / 100));
   const glassAlpha = Math.max(0.05, Math.min(1, t.glassCardOpacity / 100));
+  const scale = Math.max(85, Math.min(120, Number(t.fontScalePercent) || 100));
 
   return {
     '--ihi-page-bg': t.pageBg,
@@ -32,8 +50,9 @@ export function buildThemeCssVariables(t: ThemeTokens): Record<string, string> {
     '--ihi-border-color': t.borderColor,
     '--ihi-accent-gold': t.accentGold,
     '--ihi-accent-gold-hover': t.accentGoldHover,
-    '--ihi-font-display': `'${t.fontDisplay}', Georgia, serif`,
-    '--ihi-font-sans': `'${t.fontSans}', system-ui, sans-serif`,
+    '--ihi-font-display': DISPLAY_FONT_STACKS[t.fontDisplay] || DISPLAY_FONT_STACKS['Playfair Display'],
+    '--ihi-font-sans': BODY_FONT_STACKS[t.fontSans] || BODY_FONT_STACKS['Plus Jakarta Sans'],
+    '--ihi-font-scale': `${scale}%`,
 
     '--ihi-navbar-bg': `rgba(${hexToRgbChannels(t.navbarBg)}, ${navAlpha})`,
     '--ihi-navbar-scrolled-bg': `rgba(${hexToRgbChannels(t.navbarScrolledBg)}, ${Math.min(0.98, navAlpha + 0.05)})`,

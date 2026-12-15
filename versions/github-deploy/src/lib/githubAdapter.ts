@@ -139,6 +139,7 @@ function mergeConfig(partial?: Partial<SiteConfig> | null): SiteConfig {
     facilities: { ...DEFAULT_SITE_CONFIG.facilities, ...(partial.facilities || {}) },
     testimonials: { ...DEFAULT_SITE_CONFIG.testimonials, ...(partial.testimonials || {}) },
     pricing: { ...DEFAULT_SITE_CONFIG.pricing, ...(partial.pricing || {}) },
+    qris: { ...DEFAULT_SITE_CONFIG.qris, ...(partial.qris || {}) },
     articlesSection: { ...DEFAULT_SITE_CONFIG.articlesSection, ...(partial.articlesSection || {}) },
     faq: { ...DEFAULT_SITE_CONFIG.faq, ...(partial.faq || {}) },
     legal: { ...DEFAULT_SITE_CONFIG.legal, ...(partial.legal || {}) },
@@ -148,10 +149,23 @@ function mergeConfig(partial?: Partial<SiteConfig> | null): SiteConfig {
       ...DEFAULT_SITE_CONFIG.sectionVisibility,
       ...(partial.sectionVisibility || {}),
     },
-    sectionOrder:
-      partial.sectionOrder && partial.sectionOrder.length > 0
-        ? partial.sectionOrder
-        : DEFAULT_SITE_CONFIG.sectionOrder,
+    sectionOrder: (() => {
+      if (!partial.sectionOrder || partial.sectionOrder.length === 0) {
+        return DEFAULT_SITE_CONFIG.sectionOrder;
+      }
+      const order = [...partial.sectionOrder];
+      for (const key of DEFAULT_SITE_CONFIG.sectionOrder) {
+        if (!order.includes(key)) {
+          const pricingIdx = order.indexOf('pricing');
+          if (key === 'qris' && pricingIdx >= 0) {
+            order.splice(pricingIdx + 1, 0, key);
+          } else {
+            order.push(key);
+          }
+        }
+      }
+      return order;
+    })(),
   };
 }
 

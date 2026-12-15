@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
@@ -16,7 +16,7 @@ export function HeroSection() {
   return (
     <section
       id="beranda"
-      className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-24 relative overflow-hidden py-16 sm:py-20 lg:py-24"
       style={{
         background: `linear-gradient(135deg, var(--ihi-hero-bg-start) 0%, var(--ihi-hero-bg-end) 100%)`,
       }}

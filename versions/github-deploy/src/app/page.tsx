@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useSite } from '@/context/SiteContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -12,6 +12,7 @@ import { RequirementsSection } from '@/components/sections/RequirementsSection';
 import { FacilitiesSection } from '@/components/sections/FacilitiesSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { PricingSection } from '@/components/sections/PricingSection';
+import { PaymentQrisSection } from '@/components/sections/PaymentQrisSection';
 import { ArticlesSection } from '@/components/sections/ArticlesSection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import type { SectionKey } from '@/types/site';
@@ -24,6 +25,7 @@ const SECTION_MAP: Record<SectionKey, React.ComponentType> = {
   facilities: FacilitiesSection,
   testimonials: TestimonialsSection,
   pricing: PricingSection,
+  qris: PaymentQrisSection,
   articles: ArticlesSection,
   faq: FaqSection,
 };
@@ -31,8 +33,18 @@ const SECTION_MAP: Record<SectionKey, React.ComponentType> = {
 export default function HomePage() {
   const { config } = useSite();
 
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.hash) return;
+    const id = window.location.hash.replace('#', '');
+    const timer = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
         {config.sectionOrder.map((key) => {

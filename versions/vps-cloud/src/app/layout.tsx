@@ -1,5 +1,15 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Inter, Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
+import {
+  Cormorant_Garamond,
+  DM_Sans,
+  Inter,
+  Lora,
+  Montserrat,
+  Nunito_Sans,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+  Poppins,
+} from 'next/font/google';
 import Script from 'next/script';
 import { DEFAULT_SITE_CONFIG } from '@/data/defaultConfig';
 import { SiteProvider } from '@/context/SiteContext';
@@ -8,7 +18,7 @@ import './globals.css';
 const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['500', '600', '700'],
-  variable: '--font-display',
+  variable: '--font-playfair',
   display: 'swap',
 });
 
@@ -19,10 +29,31 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
+const lora = Lora({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-lora',
+  display: 'swap',
+});
+
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-montserrat',
+  display: 'swap',
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-poppins',
+  display: 'swap',
+});
+
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -30,6 +61,20 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-dmsans',
+  display: 'swap',
+});
+
+const nunitoSans = Nunito_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-nunito',
   display: 'swap',
 });
 
@@ -88,15 +133,24 @@ const jsonLd = {
   },
 };
 
+const FONT_VARS = [
+  playfair.variable,
+  cormorant.variable,
+  lora.variable,
+  montserrat.variable,
+  poppins.variable,
+  plusJakarta.variable,
+  inter.variable,
+  dmSans.variable,
+  nunitoSans.variable,
+].join(' ');
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
   return (
-    <html
-      lang="id"
-      className={`${playfair.variable} ${cormorant.variable} ${plusJakarta.variable} ${inter.variable}`}
-    >
+    <html lang="id" className={FONT_VARS}>
       <head>
         <script
           type="application/ld+json"

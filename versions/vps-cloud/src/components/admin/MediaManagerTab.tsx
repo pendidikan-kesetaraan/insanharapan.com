@@ -10,6 +10,7 @@ import {
 } from '@/components/preview/DocumentLightboxModal';
 
 type ImageSlotKey =
+  | 'qrisImage'
   | 'logo'
   | 'heroImage'
   | 'aboutImage'
@@ -19,6 +20,7 @@ type ImageSlotKey =
   | 'ogImage';
 
 const SLOT_LABELS: { key: ImageSlotKey; label: string }[] = [
+  { key: 'qrisImage', label: 'Gambar Kode QRIS Pembayaran' },
   { key: 'logo', label: 'Logo Header & Footer' },
   { key: 'heroImage', label: 'Gambar Utama Hero' },
   { key: 'aboutImage', label: 'Gambar Section Siapa Kami' },
@@ -31,7 +33,7 @@ const SLOT_LABELS: { key: ImageSlotKey; label: string }[] = [
 export function MediaManagerTab() {
   const { config, media, uploadFile, deleteMedia, updateConfig, resolveAssetUrl } = useSite();
   const [uploading, setUploading] = useState(false);
-  const [selectedSlot, setSelectedSlot] = useState<ImageSlotKey>('heroImage');
+  const [selectedSlot, setSelectedSlot] = useState<ImageSlotKey>('qrisImage');
   const [toast, setToast] = useState<string | null>(null);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -65,6 +67,7 @@ export function MediaManagerTab() {
 
   const assignToSlot = async (url: string, slot: ImageSlotKey) => {
     const next = structuredClone(config);
+    if (slot === 'qrisImage') next.qris.qrisImageUrl = url;
     if (slot === 'logo') next.header.logoUrl = url;
     if (slot === 'heroImage') next.hero.heroImageUrl = url;
     if (slot === 'aboutImage') next.about.imageUrl = url;
