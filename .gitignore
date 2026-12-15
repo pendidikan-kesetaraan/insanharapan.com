@@ -5,8 +5,9 @@ out/
 .env.local
 .env.production.local
 *.log
+*.tsbuildinfo
+*.db
+*.db-journal
 .DS_Store
-storage/uploads/*
-!storage/uploads/.gitkeep
-prisma/*.db
-prisma/*.db-journal
+**/storage/uploads/*
+!**/storage/uploads/.gitkeep
