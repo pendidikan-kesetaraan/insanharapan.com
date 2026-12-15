@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ihi-page-bg: #FAF9F6;
+  --ihi-page-bg-alt: #F3EFE7;
+  --ihi-surface-bg: #FFFFFF;
+  --ihi-text-primary: #0B1F3A;
+  --ihi-text-secondary: #334155;
+  --ihi-text-muted: #64748B;
+  --ihi-border-color: #E5DEC9;
+  --ihi-accent-gold: #C9A24D;
+  --ihi-accent-gold-hover: #B48A34;
+  --ihi-font-display: 'Playfair Display', Georgia, serif;
+  --ihi-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  --ihi-navbar-bg: rgba(7, 20, 40, 0.92);
+  --ihi-navbar-scrolled-bg: rgba(7, 20, 40, 0.97);
+  --ihi-navbar-blur: 18px;
+  --ihi-navbar-title: #FFFFFF;
+  --ihi-navbar-link: #E2E8F0;
+  --ihi-navbar-link-hover: #E5C97B;
+  --ihi-navbar-cta-bg: #C9A24D;
+  --ihi-navbar-cta-text: #071428;
+  --ihi-navbar-cta-border: #E5C97B;
+  --ihi-navbar-cta-hover: #DEC074;
+  --ihi-drawer-bg: #071428;
+  --ihi-drawer-text: #F8FAFC;
+
+  --ihi-hero-bg-start: #071428;
+  --ihi-hero-bg-end: #102A4C;
+  --ihi-hero-overlay: rgba(7, 20, 40, 0.55);
+  --ihi-hero-eyebrow: #E5C97B;
+  --ihi-hero-badge-bg: #12294A;
+  --ihi-hero-badge-text: #F3DC9B;
+  --ihi-hero-headline: #FFFFFF;
+  --ihi-hero-subheadline: #D6DFEC;
+  --ihi-hero-primary-bg: #0F9D76;
+  --ihi-hero-primary-text: #FFFFFF;
+  --ihi-hero-primary-hover: #0B7D5E;
+  --ihi-hero-secondary-bg: #C9A24D;
+  --ihi-hero-secondary-text: #071428;
+  --ihi-hero-secondary-border: #E5C97B;
+  --ihi-hero-glass-bg: rgba(13, 34, 64, 0.72);
+  --ihi-hero-glass-border: rgba(201, 162, 77, 0.35);
+  --ihi-hero-glass-text: #F8FAFC;
+
+  --ihi-card-bg: #FFFFFF;
+  --ihi-card-hover-bg: #FFFDF8;
+  --ihi-card-border: #E6DFCE;
+  --ihi-card-shadow: 0 20px 50px -16px rgba(11, 31, 58, 0.14);
+  --ihi-card-icon-bg: #F6F0E1;
+  --ihi-card-icon-color: #9C7624;
+  --ihi-card-badge-bg: #0B1F3A;
+  --ihi-card-badge-text: #F3DC9B;
+
+  --ihi-glass-bg: rgba(255, 255, 255, 0.82);
+  --ihi-glass-blur: 18px;
+  --ihi-glass-border: rgba(216, 194, 139, 0.45);
+  --ihi-glass-text: #0B1F3A;
+
+  --ihi-header-card-bg: #0B1F3A;
+  --ihi-header-card-text: #FFFFFF;
+  --ihi-header-card-subtext: #E5C97B;
+  --ihi-header-card-border: #1E3A5F;
+  --ihi-footer-card-bg: #F7F3EA;
+  --ihi-footer-card-text: #334155;
+  --ihi-footer-card-border: #E6DFCE;
+  --ihi-footer-card-btn-bg: #0B1F3A;
+  --ihi-footer-card-btn-text: #FFFFFF;
+
+  --ihi-primary-btn-bg: #0B1F3A;
+  --ihi-primary-btn-text: #FFFFFF;
+  --ihi-primary-btn-hover: #16355E;
+  --ihi-secondary-btn-bg: #FFFFFF;
+  --ihi-secondary-btn-text: #0B1F3A;
+  --ihi-secondary-btn-border: #C9A24D;
+  --ihi-wa-btn-bg: #0F9D76;
+  --ihi-wa-btn-text: #FFFFFF;
+  --ihi-floating-wa-bg: #0F9D76;
+  --ihi-floating-wa-icon: #FFFFFF;
+  --ihi-floating-wa-pulse: #34D399;
+  --ihi-tab-active-bg: #0B1F3A;
+  --ihi-tab-active-text: #F3DC9B;
+  --ihi-tab-inactive-bg: #FFFFFF;
+  --ihi-tab-inactive-text: #334155;
+  --ihi-faq-header-bg: #FFFFFF;
+  --ihi-faq-header-text: #0B1F3A;
+  --ihi-faq-body-bg: #FAF8F3;
+  --ihi-faq-body-text: #475569;
+  --ihi-faq-border: #E6DFCE;
+  --ihi-input-bg: #FFFFFF;
+  --ihi-input-text: #0B1F3A;
+  --ihi-input-label: #1E293B;
+  --ihi-input-border: #CBD5E1;
+  --ihi-input-focus: #C9A24D;
+  --ihi-input-error: #DC2626;
+
+  --ihi-footer-bg: #061020;
+  --ihi-footer-top-card-bg: #0E2442;
+  --ihi-footer-top-card-text: #FFFFFF;
+  --ihi-footer-heading: #E5C97B;
+  --ihi-footer-text: #CBD5E1;
+  --ihi-footer-link: #E2E8F0;
+  --ihi-footer-link-hover: #E5C97B;
+  --ihi-footer-divider: #1E3352;
+  --ihi-footer-copyright-bg: #040B16;
+  --ihi-footer-copyright-text: #94A3B8;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--ihi-page-bg);
+  color: var(--ihi-text-primary);
+  font-family: var(--ihi-font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-luxury-display {
+  font-family: var(--ihi-font-display);
+}
+
+.ihi-card {
+  background-color: var(--ihi-card-bg);
+  border: 1px solid var(--ihi-card-border);
+  box-shadow: var(--ihi-card-shadow);
+  transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.ihi-card:hover {
+  background-color: var(--ihi-card-hover-bg);
+}
+
+.ihi-glass-card {
+  background-color: var(--ihi-glass-bg);
+  backdrop-filter: blur(var(--ihi-glass-blur));
+  -webkit-backdrop-filter: blur(var(--ihi-glass-blur));
+  border: 1px solid var(--ihi-glass-border);
+  color: var(--ihi-glass-text);
+}
+
+.ihi-header-card {
+  background-color: var(--ihi-header-card-bg);
+  color: var(--ihi-header-card-text);
+  border-bottom: 1px solid var(--ihi-header-card-border);
+}
+
+.ihi-footer-card {
+  background-color: var(--ihi-footer-card-bg);
+  color: var(--ihi-footer-card-text);
+  border-top: 1px solid var(--ihi-footer-card-border);
+}
+
+.ihi-input {
+  background-color: var(--ihi-input-bg);
+  color: var(--ihi-input-text);
+  border: 1px solid var(--ihi-input-border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ihi-input:focus {
+  outline: none;
+  border-color: var(--ihi-input-focus);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ihi-input-focus) 22%, transparent);
+}
+
+.ihi-prose h2 {
+  font-family: var(--ihi-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--ihi-text-primary);
+}
+
+.ihi-prose h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--ihi-text-primary);
+}
+
+.ihi-prose p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: var(--ihi-text-secondary);
+}
+
+.ihi-prose ul,
+.ihi-prose ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  color: var(--ihi-text-secondary);
+}
+
+.ihi-prose ul {
+  list-style-type: disc;
+}
+
+.ihi-prose ol {
+  list-style-type: decimal;
+}
+
+.ihi-prose li {
+  margin-bottom: 0.45rem;
+  line-height: 1.7;
+}
+
+.ihi-prose blockquote {
+  border-left: 3px solid var(--ihi-accent-gold);
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+  font-style: italic;
+  color: var(--ihi-text-secondary);
+}
+
+.ihi-prose img {
+  border-radius: 0.75rem;
+  margin: 1.25rem 0;
+  max-width: 100%;
+  height: auto;
+}

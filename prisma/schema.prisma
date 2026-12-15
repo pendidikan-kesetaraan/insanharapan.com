@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String   @default("Administrator")
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model SiteConfigRecord {
+  id        String   @id @default("main")
+  payload   String   // JSON string of SiteConfig
+  updatedAt DateTime @updatedAt
+}
+
+model ArticleRecord {
+  id              String   @id @default(cuid())
+  title           String
+  slug            String   @unique
+  category        String
+  excerpt         String   @default("")
+  contentHtml     String   @default("")
+  coverImage      String   @default("")
+  coverAlt        String   @default("")
+  author          String   @default("Tim Akademik Insan Harapan")
+  status          String   @default("published")
+  publishedAt     String
+  metaTitle       String   @default("")
+  metaDescription String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model RegistrationRecord {
+  id               String   @id @default(cuid())
+  registrationCode String   @unique
+  namaLengkap      String
+  gender           String
+  jenjangPaket     String
+  tempatLahir      String
+  tanggalLahir     String
+  nik              String
+  nomorWhatsapp    String
+  email            String
+  provinsiNama     String
+  kotaNama         String
+  status           String   @default("Menunggu Verifikasi")
+  adminNotes       String   @default("")
+  payload          String   // Complete JSON of StudentRegistration (17 fields + profilePhoto + 6 documents)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model UploadedFileRecord {
+  id         String   @id @default(cuid())
+  storedName String   @unique
+  origName   String
+  mimeType   String
+  size       Int
+  category   String   @default("document") // "document" | "media"
+  alt        String   @default("")
+  createdAt  DateTime @default(now())
+}

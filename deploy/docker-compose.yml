@@ -1,0 +1,42 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: insanharapan-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file:
+      - ../.env
+    environment:
+      NODE_ENV: production
+      UPLOAD_DIR: /app/storage/uploads
+    volumes:
+      - insanharapan_uploads:/app/storage/uploads
+      - insanharapan_sqlite:/app/prisma
+    networks:
+      - insanharapan_net
+
+  # Uncomment service below if switching prisma/schema.prisma to schema.postgresql.prisma
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: insanharapan-postgres
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_USER: insanharapan
+  #     POSTGRES_PASSWORD: GANTI_PASSWORD_KUAT
+  #     POSTGRES_DB: insanharapan
+  #   volumes:
+  #     - insanharapan_pgdata:/var/lib/postgresql/data
+  #   networks:
+  #     - insanharapan_net
+
+volumes:
+  insanharapan_uploads:
+  insanharapan_sqlite:
+  # insanharapan_pgdata:
+
+networks:
+  insanharapan_net:
+    driver: bridge
