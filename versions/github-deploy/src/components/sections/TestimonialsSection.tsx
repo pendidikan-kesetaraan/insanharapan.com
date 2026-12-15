@@ -19,17 +19,29 @@ export function TestimonialsSection() {
         <div className="mx-auto max-w-2xl text-center">
           <p
             className="text-xs font-bold uppercase tracking-[0.22em]"
-            style={{ color: 'var(--ihi-accent-gold)' }}
+            style={{
+              color: 'var(--ihi-accent-gold)',
+              fontFamily: 'var(--ihi-font-testi-author)',
+            }}
           >
             {testimonials.eyebrow}
           </p>
           <h2
-            className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-testi-heading)',
+            }}
           >
             {testimonials.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ihi-text-secondary)' }}>
+          <p
+            className="mt-3 text-sm leading-relaxed sm:text-base"
+            style={{
+              color: 'var(--ihi-text-secondary)',
+              fontFamily: 'var(--ihi-font-testi-quote)',
+            }}
+          >
             {testimonials.subtitle}
           </p>
         </div>
@@ -73,14 +85,20 @@ export function TestimonialsSection() {
 
                   <p
                     className="mt-5 text-sm leading-relaxed sm:text-[15px]"
-                    style={{ color: 'var(--ihi-text-secondary)' }}
+                    style={{
+                      color: 'var(--ihi-text-secondary)',
+                      fontFamily: 'var(--ihi-font-testi-quote)',
+                    }}
                   >
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>
 
                 {/* Footer Card Author Bar */}
-                <div className="ihi-footer-card flex items-center gap-3.5 px-7 py-4">
+                <div
+                  className="ihi-footer-card flex items-center gap-3.5 px-7 py-4"
+                  style={{ fontFamily: 'var(--ihi-font-testi-author)' }}
+                >
                   {item.avatarUrl ? (
                     <img
                       src={resolveAssetUrl(item.avatarUrl)}
@@ -89,10 +107,11 @@ export function TestimonialsSection() {
                     />
                   ) : (
                     <div
-                      className="font-luxury-display flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold"
                       style={{
                         backgroundColor: 'var(--ihi-header-card-bg)',
                         color: 'var(--ihi-header-card-subtext)',
+                        fontFamily: 'var(--ihi-font-testi-author)',
                       }}
                     >
                       {initials}

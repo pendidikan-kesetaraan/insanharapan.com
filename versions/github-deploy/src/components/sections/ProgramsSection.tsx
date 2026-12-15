@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, Check, Clock, Star } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
 import { trackConversionEvent } from '@/lib/tracking';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export function ProgramsSection() {
   const { config, resolveAssetUrl } = useSite();
@@ -22,19 +22,28 @@ export function ProgramsSection() {
         <div className="mx-auto max-w-3xl text-center">
           <p
             className="text-xs font-bold uppercase tracking-[0.22em]"
-            style={{ color: 'var(--ihi-accent-gold)' }}
+            style={{
+              color: 'var(--ihi-accent-gold)',
+              fontFamily: 'var(--ihi-font-programs-eyebrow)',
+            }}
           >
             {programs.eyebrow}
           </p>
           <h2
-            className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-programs-heading)',
+            }}
           >
             {programs.introTitle}
           </h2>
           <div
             className="mt-5 space-y-3 text-base leading-relaxed"
-            style={{ color: 'var(--ihi-text-secondary)' }}
+            style={{
+              color: 'var(--ihi-text-secondary)',
+              fontFamily: 'var(--ihi-font-programs-intro)',
+            }}
           >
             {programs.introParagraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
@@ -46,15 +55,18 @@ export function ProgramsSection() {
         <div className="mt-14 mb-8 flex items-center justify-center gap-4">
           <span className="h-[1px] w-12 opacity-40" style={{ backgroundColor: 'var(--ihi-accent-gold)' }} />
           <h3
-            className="font-luxury-display text-2xl font-bold"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="text-2xl font-bold"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-programs-heading)',
+            }}
           >
             {programs.listTitle}
           </h3>
           <span className="h-[1px] w-12 opacity-40" style={{ backgroundColor: 'var(--ihi-accent-gold)' }} />
         </div>
 
-        {/* 3 Luxury Program Cards: Header Card -> Body -> Footer Card */}
+        {/* 3 Luxury Program Cards */}
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {programs.items.map((prog, idx) => (
             <motion.article
@@ -66,6 +78,7 @@ export function ProgramsSection() {
               className={`ihi-card flex flex-col overflow-hidden rounded-3xl ${
                 prog.isPopular ? 'ring-2 ring-[#C9A24D]/70' : ''
               }`}
+              style={{ fontFamily: 'var(--ihi-font-programs-card-body)' }}
             >
               {/* Header Card */}
               <div className="ihi-header-card px-6 py-5">
@@ -77,6 +90,7 @@ export function ProgramsSection() {
                         ? 'var(--ihi-accent-gold)'
                         : 'rgba(255,255,255,0.12)',
                       color: prog.isPopular ? '#071428' : 'var(--ihi-header-card-subtext)',
+                      fontFamily: 'var(--ihi-font-programs-card-body)',
                     }}
                   >
                     {prog.isPopular ? <Star className="h-3 w-3 fill-current" /> : null}
@@ -84,17 +98,29 @@ export function ProgramsSection() {
                   </span>
                   <span
                     className="inline-flex items-center gap-1 text-xs font-medium opacity-90"
-                    style={{ color: 'var(--ihi-header-card-subtext)' }}
+                    style={{
+                      color: 'var(--ihi-header-card-subtext)',
+                      fontFamily: 'var(--ihi-font-programs-card-body)',
+                    }}
                   >
                     <Clock className="h-3.5 w-3.5" />
                     {prog.duration}
                   </span>
                 </div>
-                <h4 className="font-luxury-display mt-3 text-2xl font-bold">{prog.title}</h4>
-                <p className="mt-1 text-xs opacity-80">{prog.subtitle}</p>
+                <h4
+                  className="mt-3 text-2xl font-bold"
+                  style={{ fontFamily: 'var(--ihi-font-programs-card-title)' }}
+                >
+                  {prog.title}
+                </h4>
+                <p
+                  className="mt-1 text-xs opacity-80"
+                  style={{ fontFamily: 'var(--ihi-font-programs-card-body)' }}
+                >
+                  {prog.subtitle}
+                </p>
               </div>
 
-              {/* Optional Cover Thumbnail */}
               {prog.image ? (
                 <div className="h-44 w-full overflow-hidden">
                   <img
@@ -107,13 +133,29 @@ export function ProgramsSection() {
 
               {/* Body */}
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ihi-text-secondary)' }}>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{
+                    color: 'var(--ihi-text-secondary)',
+                    fontFamily: 'var(--ihi-font-programs-card-body)',
+                  }}
+                >
                   {prog.description}
                 </p>
 
-                <ul className="mt-5 space-y-2.5 border-t pt-5" style={{ borderColor: 'var(--ihi-border-color)' }}>
+                <ul
+                  className="mt-5 space-y-2.5 border-t pt-5"
+                  style={{
+                    borderColor: 'var(--ihi-border-color)',
+                    fontFamily: 'var(--ihi-font-programs-card-body)',
+                  }}
+                >
                   {prog.highlights.map((hl, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-xs font-medium sm:text-sm" style={{ color: 'var(--ihi-text-primary)' }}>
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-xs font-medium sm:text-sm"
+                      style={{ color: 'var(--ihi-text-primary)' }}
+                    >
                       <span
                         className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
                         style={{
@@ -144,6 +186,7 @@ export function ProgramsSection() {
                       ? 'var(--ihi-accent-gold)'
                       : 'var(--ihi-footer-card-btn-bg)',
                     color: prog.isPopular ? '#071428' : 'var(--ihi-footer-card-btn-text)',
+                    fontFamily: 'var(--ihi-font-programs-card-cta)',
                   }}
                 >
                   {prog.ctaLabel}

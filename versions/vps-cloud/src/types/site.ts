@@ -1,3 +1,5 @@
+import type { AllFontFamily, ElementFonts } from '@/data/fontCatalog';
+
 export type PaketLevel = 'Paket A' | 'Paket B' | 'Paket C';
 export type GenderType = 'L' | 'P';
 export type LastDiplomaType = 'SD' | 'SMP';
@@ -16,20 +18,8 @@ export type DocumentFieldKey =
   | 'pasFoto3x4'
   | 'buktiPembayaran';
 
-export type DisplayFontOption =
-  | 'Playfair Display'
-  | 'Cormorant Garamond'
-  | 'Lora'
-  | 'Montserrat'
-  | 'Poppins'
-  | 'Plus Jakarta Sans';
-
-export type BodyFontOption =
-  | 'Plus Jakarta Sans'
-  | 'Inter'
-  | 'DM Sans'
-  | 'Poppins'
-  | 'Nunito Sans';
+export type DisplayFontOption = AllFontFamily;
+export type BodyFontOption = AllFontFamily;
 
 export interface UploadedFileRef {
   id: string;
@@ -301,6 +291,7 @@ export interface SiteConfig {
   version: number;
   updatedAt: string;
   theme: ThemeTokens;
+  fonts: ElementFonts;
   header: {
     brandTitle: string;
     brandSubtitle: string;

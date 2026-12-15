@@ -1,21 +1,10 @@
-import type { BodyFontOption, DisplayFontOption, ThemeTokens } from '@/types/site';
-
-const DISPLAY_FONT_STACKS: Record<DisplayFontOption, string> = {
-  'Playfair Display': "'Playfair Display', Georgia, serif",
-  'Cormorant Garamond': "'Cormorant Garamond', Georgia, serif",
-  Lora: "'Lora', Georgia, serif",
-  Montserrat: "'Montserrat', system-ui, sans-serif",
-  Poppins: "'Poppins', system-ui, sans-serif",
-  'Plus Jakarta Sans': "'Plus Jakarta Sans', system-ui, sans-serif",
-};
-
-const BODY_FONT_STACKS: Record<BodyFontOption, string> = {
-  'Plus Jakarta Sans': "'Plus Jakarta Sans', system-ui, sans-serif",
-  Inter: "'Inter', system-ui, sans-serif",
-  'DM Sans': "'DM Sans', system-ui, sans-serif",
-  Poppins: "'Poppins', system-ui, sans-serif",
-  'Nunito Sans': "'Nunito Sans', system-ui, sans-serif",
-};
+import {
+  ALL_FONT_SLOTS,
+  DEFAULT_ELEMENT_FONTS,
+  FONT_STACK_MAP,
+  type ElementFonts,
+} from '@/data/fontCatalog';
+import type { ThemeTokens } from '@/types/site';
 
 function hexToRgbChannels(hex: string): string {
   const clean = hex.replace('#', '').trim();
@@ -34,13 +23,21 @@ function hexToRgbChannels(hex: string): string {
   return '11, 31, 58';
 }
 
-export function buildThemeCssVariables(t: ThemeTokens): Record<string, string> {
+export function buildThemeCssVariables(
+  t: ThemeTokens,
+  fonts: ElementFonts = DEFAULT_ELEMENT_FONTS
+): Record<string, string> {
   const navAlpha = Math.max(0.1, Math.min(1, t.navbarOpacity / 100));
   const heroOverlayAlpha = Math.max(0, Math.min(1, t.heroOverlayOpacity / 100));
   const glassAlpha = Math.max(0.05, Math.min(1, t.glassCardOpacity / 100));
   const scale = Math.max(85, Math.min(120, Number(t.fontScalePercent) || 100));
 
-  return {
+  const displayStack =
+    FONT_STACK_MAP[t.fontDisplay] || FONT_STACK_MAP['Playfair Display'];
+  const sansStack =
+    FONT_STACK_MAP[t.fontSans] || FONT_STACK_MAP['Plus Jakarta Sans'];
+
+  const vars: Record<string, string> = {
     '--ihi-page-bg': t.pageBg,
     '--ihi-page-bg-alt': t.pageBgAlt,
     '--ihi-surface-bg': t.surfaceBg,
@@ -50,8 +47,8 @@ export function buildThemeCssVariables(t: ThemeTokens): Record<string, string> {
     '--ihi-border-color': t.borderColor,
     '--ihi-accent-gold': t.accentGold,
     '--ihi-accent-gold-hover': t.accentGoldHover,
-    '--ihi-font-display': DISPLAY_FONT_STACKS[t.fontDisplay] || DISPLAY_FONT_STACKS['Playfair Display'],
-    '--ihi-font-sans': BODY_FONT_STACKS[t.fontSans] || BODY_FONT_STACKS['Plus Jakarta Sans'],
+    '--ihi-font-display': displayStack,
+    '--ihi-font-sans': sansStack,
     '--ihi-font-scale': `${scale}%`,
 
     '--ihi-navbar-bg': `rgba(${hexToRgbChannels(t.navbarBg)}, ${navAlpha})`,
@@ -147,11 +144,27 @@ export function buildThemeCssVariables(t: ThemeTokens): Record<string, string> {
     '--ihi-footer-copyright-bg': t.footerCopyrightBg,
     '--ihi-footer-copyright-text': t.footerCopyrightText,
   };
+
+  // Emit all 54 per-section & per-element font CSS variables
+  const safeFonts = fonts || DEFAULT_ELEMENT_FONTS;
+  for (const slot of ALL_FONT_SLOTS) {
+    const choice = safeFonts[slot.key];
+    if (choice && choice !== 'inherit' && FONT_STACK_MAP[choice]) {
+      vars[slot.cssVar] = FONT_STACK_MAP[choice];
+    } else {
+      vars[slot.cssVar] = slot.fallbackRole === 'display' ? displayStack : sansStack;
+    }
+  }
+
+  return vars;
 }
 
-export function applyThemeToRoot(theme: ThemeTokens): void {
+export function applyThemeToRoot(
+  theme: ThemeTokens,
+  fonts: ElementFonts = DEFAULT_ELEMENT_FONTS
+): void {
   if (typeof document === 'undefined') return;
-  const vars = buildThemeCssVariables(theme);
+  const vars = buildThemeCssVariables(theme, fonts);
   const root = document.documentElement;
   for (const [key, value] of Object.entries(vars)) {
     root.style.setProperty(key, value);

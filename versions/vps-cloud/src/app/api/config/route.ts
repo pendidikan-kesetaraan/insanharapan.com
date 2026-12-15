@@ -6,10 +6,15 @@ import type { SiteConfig } from '@/types/site';
 
 function mergeWithDefault(raw?: Partial<SiteConfig> | null): SiteConfig {
   if (!raw) return DEFAULT_SITE_CONFIG;
+  const mergedQris = { ...DEFAULT_SITE_CONFIG.qris, ...(raw.qris || {}) };
+  if (mergedQris.nmid === 'ID1026000000000 (Atur di Dashboard Admin)') {
+    mergedQris.nmid = DEFAULT_SITE_CONFIG.qris.nmid;
+  }
   return {
     ...DEFAULT_SITE_CONFIG,
     ...raw,
     theme: { ...DEFAULT_SITE_CONFIG.theme, ...(raw.theme || {}) },
+    fonts: { ...DEFAULT_SITE_CONFIG.fonts, ...(raw.fonts || {}) },
     header: { ...DEFAULT_SITE_CONFIG.header, ...(raw.header || {}) },
     hero: { ...DEFAULT_SITE_CONFIG.hero, ...(raw.hero || {}) },
     about: { ...DEFAULT_SITE_CONFIG.about, ...(raw.about || {}) },
@@ -18,7 +23,7 @@ function mergeWithDefault(raw?: Partial<SiteConfig> | null): SiteConfig {
     facilities: { ...DEFAULT_SITE_CONFIG.facilities, ...(raw.facilities || {}) },
     testimonials: { ...DEFAULT_SITE_CONFIG.testimonials, ...(raw.testimonials || {}) },
     pricing: { ...DEFAULT_SITE_CONFIG.pricing, ...(raw.pricing || {}) },
-    qris: { ...DEFAULT_SITE_CONFIG.qris, ...(raw.qris || {}) },
+    qris: mergedQris,
     articlesSection: { ...DEFAULT_SITE_CONFIG.articlesSection, ...(raw.articlesSection || {}) },
     faq: { ...DEFAULT_SITE_CONFIG.faq, ...(raw.faq || {}) },
     legal: { ...DEFAULT_SITE_CONFIG.legal, ...(raw.legal || {}) },

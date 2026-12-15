@@ -20,6 +20,7 @@ export function FloatingWhatsApp() {
       style={{
         backgroundColor: 'var(--ihi-floating-wa-bg)',
         color: 'var(--ihi-floating-wa-icon)',
+        fontFamily: 'var(--ihi-font-footer-body)',
       }}
     >
       <span className="relative flex h-3 w-3">

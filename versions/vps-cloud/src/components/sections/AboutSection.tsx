@@ -30,7 +30,10 @@ export function AboutSection() {
           >
             <div className="ihi-card overflow-hidden rounded-3xl">
               <div className="ihi-header-card flex items-center justify-between px-6 py-4">
-                <span className="font-luxury-display text-base font-bold">
+                <span
+                  className="text-base font-bold"
+                  style={{ fontFamily: 'var(--ihi-font-about-card-title)' }}
+                >
                   {about.cardHeaderTitle}
                 </span>
                 <span
@@ -38,6 +41,7 @@ export function AboutSection() {
                   style={{
                     backgroundColor: 'rgba(201,162,77,0.18)',
                     color: 'var(--ihi-header-card-subtext)',
+                    fontFamily: 'var(--ihi-font-about-card-body)',
                   }}
                 >
                   {about.cardHeaderBadge}
@@ -52,7 +56,10 @@ export function AboutSection() {
                 />
               </div>
 
-              <div className="ihi-footer-card px-6 py-4 text-xs font-medium leading-relaxed sm:text-sm">
+              <div
+                className="ihi-footer-card px-6 py-4 text-xs font-medium leading-relaxed sm:text-sm"
+                style={{ fontFamily: 'var(--ihi-font-about-card-body)' }}
+              >
                 {about.cardFooterText}
               </div>
             </div>
@@ -68,18 +75,30 @@ export function AboutSection() {
           >
             <p
               className="text-xs font-bold uppercase tracking-[0.22em]"
-              style={{ color: 'var(--ihi-accent-gold)' }}
+              style={{
+                color: 'var(--ihi-accent-gold)',
+                fontFamily: 'var(--ihi-font-about-eyebrow)',
+              }}
             >
               {about.eyebrow}
             </p>
             <h2
-              className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: 'var(--ihi-text-primary)' }}
+              className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+              style={{
+                color: 'var(--ihi-text-primary)',
+                fontFamily: 'var(--ihi-font-about-heading)',
+              }}
             >
               {about.title}
             </h2>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed" style={{ color: 'var(--ihi-text-secondary)' }}>
+            <div
+              className="mt-6 space-y-4 text-base leading-relaxed"
+              style={{
+                color: 'var(--ihi-text-secondary)',
+                fontFamily: 'var(--ihi-font-about-body)',
+              }}
+            >
               {about.paragraphs.map((p, idx) => (
                 <p key={idx}>{p}</p>
               ))}
@@ -99,10 +118,22 @@ export function AboutSection() {
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="text-sm font-bold" style={{ color: 'var(--ihi-text-primary)' }}>
+                    <h3
+                      className="text-sm font-bold"
+                      style={{
+                        color: 'var(--ihi-text-primary)',
+                        fontFamily: 'var(--ihi-font-about-card-title)',
+                      }}
+                    >
                       {pillar.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--ihi-text-muted)' }}>
+                    <p
+                      className="mt-1.5 text-xs leading-relaxed"
+                      style={{
+                        color: 'var(--ihi-text-muted)',
+                        fontFamily: 'var(--ihi-font-about-card-body)',
+                      }}
+                    >
                       {pillar.desc}
                     </p>
                   </div>

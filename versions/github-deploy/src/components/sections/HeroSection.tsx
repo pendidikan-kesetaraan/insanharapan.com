@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
 import { buildWhatsAppUrl, trackConversionEvent } from '@/lib/tracking';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export function HeroSection() {
   const { config, resolveAssetUrl } = useSite();
@@ -21,7 +21,6 @@ export function HeroSection() {
         background: `linear-gradient(135deg, var(--ihi-hero-bg-start) 0%, var(--ihi-hero-bg-end) 100%)`,
       }}
     >
-      {/* Subtle architectural radial highlights (no grid pattern) */}
       <div
         className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-20 blur-3xl"
         style={{ background: 'radial-gradient(circle, var(--ihi-accent-gold) 0%, transparent 70%)' }}
@@ -47,7 +46,10 @@ export function HeroSection() {
               />
               <span
                 className="text-xs font-bold uppercase tracking-[0.22em]"
-                style={{ color: 'var(--ihi-hero-eyebrow)' }}
+                style={{
+                  color: 'var(--ihi-hero-eyebrow)',
+                  fontFamily: 'var(--ihi-font-hero-eyebrow)',
+                }}
               >
                 {hero.eyebrow} • {hero.brandLine}
               </span>
@@ -59,6 +61,7 @@ export function HeroSection() {
                 backgroundColor: 'var(--ihi-hero-badge-bg)',
                 color: 'var(--ihi-hero-badge-text)',
                 border: '1px solid rgba(201,162,77,0.35)',
+                fontFamily: 'var(--ihi-font-hero-eyebrow)',
               }}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
@@ -66,21 +69,30 @@ export function HeroSection() {
             </div>
 
             <h1
-              className="font-luxury-display text-3xl font-bold leading-[1.16] tracking-tight sm:text-4xl lg:text-[50px]"
-              style={{ color: 'var(--ihi-hero-headline)' }}
+              className="text-3xl font-bold leading-[1.16] tracking-tight sm:text-4xl lg:text-[50px]"
+              style={{
+                color: 'var(--ihi-hero-headline)',
+                fontFamily: 'var(--ihi-font-hero-headline)',
+              }}
             >
               {hero.headline}
             </h1>
 
             <p
               className="mt-5 max-w-2xl text-base leading-relaxed sm:text-lg"
-              style={{ color: 'var(--ihi-hero-subheadline)' }}
+              style={{
+                color: 'var(--ihi-hero-subheadline)',
+                fontFamily: 'var(--ihi-font-hero-subheadline)',
+              }}
             >
               {hero.subheadline}
             </p>
 
             {/* Dual High-Converting CTA */}
-            <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <div
+              className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
+              style={{ fontFamily: 'var(--ihi-font-hero-cta)' }}
+            >
               <a
                 href={waUrl}
                 target="_blank"
@@ -112,7 +124,10 @@ export function HeroSection() {
             </div>
 
             {/* Trust Indicators Bar */}
-            <div className="mt-9 grid grid-cols-1 gap-3 border-t border-white/15 pt-7 sm:grid-cols-2">
+            <div
+              className="mt-9 grid grid-cols-1 gap-3 border-t border-white/15 pt-7 sm:grid-cols-2"
+              style={{ fontFamily: 'var(--ihi-font-hero-trust)' }}
+            >
               {hero.trustIndicators.map((indicator, idx) => (
                 <div
                   key={idx}
@@ -149,11 +164,13 @@ export function HeroSection() {
                     background: `linear-gradient(180deg, transparent 35%, var(--ihi-hero-overlay) 100%)`,
                   }}
                 />
-                <div className="absolute left-4 top-4 rounded-xl px-3.5 py-2 text-xs font-semibold backdrop-blur-md"
+                <div
+                  className="absolute left-4 top-4 rounded-xl px-3.5 py-2 text-xs font-semibold backdrop-blur-md"
                   style={{
                     backgroundColor: 'var(--ihi-hero-glass-bg)',
                     border: '1px solid var(--ihi-hero-glass-border)',
                     color: 'var(--ihi-hero-glass-text)',
+                    fontFamily: 'var(--ihi-font-hero-card-body)',
                   }}
                 >
                   {hero.heroImageOverlayText}
@@ -170,8 +187,18 @@ export function HeroSection() {
                 }}
               >
                 <div className="min-w-0">
-                  <p className="font-luxury-display text-base font-bold">{hero.heroCardTitle}</p>
-                  <p className="mt-0.5 text-xs opacity-85">{hero.heroCardSubtitle}</p>
+                  <p
+                    className="text-base font-bold"
+                    style={{ fontFamily: 'var(--ihi-font-hero-card-title)' }}
+                  >
+                    {hero.heroCardTitle}
+                  </p>
+                  <p
+                    className="mt-0.5 text-xs opacity-85"
+                    style={{ fontFamily: 'var(--ihi-font-hero-card-body)' }}
+                  >
+                    {hero.heroCardSubtitle}
+                  </p>
                 </div>
                 <div
                   className="shrink-0 rounded-xl px-3.5 py-2 text-center"
@@ -180,12 +207,18 @@ export function HeroSection() {
                     border: '1px solid rgba(201,162,77,0.45)',
                   }}
                 >
-                  <div className="text-[10px] uppercase tracking-wider opacity-85">
+                  <div
+                    className="text-[10px] uppercase tracking-wider opacity-85"
+                    style={{ fontFamily: 'var(--ihi-font-hero-card-body)' }}
+                  >
                     {hero.heroCardStatLabel}
                   </div>
                   <div
-                    className="font-luxury-display text-lg font-bold"
-                    style={{ color: 'var(--ihi-hero-eyebrow)' }}
+                    className="text-lg font-bold"
+                    style={{
+                      color: 'var(--ihi-hero-eyebrow)',
+                      fontFamily: 'var(--ihi-font-hero-card-title)',
+                    }}
                   >
                     {hero.heroCardStatValue}
                   </div>

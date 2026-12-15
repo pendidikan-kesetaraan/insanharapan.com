@@ -15,6 +15,76 @@
   --ihi-font-display: 'Playfair Display', Georgia, serif;
   --ihi-font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
 
+  /* 54 Per-Section & Per-Element Font Variables (default inherit from display/sans) */
+  --ihi-font-header-brand: var(--ihi-font-display);
+  --ihi-font-header-subtitle: var(--ihi-font-sans);
+  --ihi-font-header-menu: var(--ihi-font-sans);
+  --ihi-font-header-cta: var(--ihi-font-sans);
+
+  --ihi-font-hero-eyebrow: var(--ihi-font-sans);
+  --ihi-font-hero-headline: var(--ihi-font-display);
+  --ihi-font-hero-subheadline: var(--ihi-font-sans);
+  --ihi-font-hero-cta: var(--ihi-font-sans);
+  --ihi-font-hero-trust: var(--ihi-font-sans);
+  --ihi-font-hero-card-title: var(--ihi-font-display);
+  --ihi-font-hero-card-body: var(--ihi-font-sans);
+
+  --ihi-font-about-eyebrow: var(--ihi-font-sans);
+  --ihi-font-about-heading: var(--ihi-font-display);
+  --ihi-font-about-body: var(--ihi-font-sans);
+  --ihi-font-about-card-title: var(--ihi-font-display);
+  --ihi-font-about-card-body: var(--ihi-font-sans);
+
+  --ihi-font-programs-eyebrow: var(--ihi-font-sans);
+  --ihi-font-programs-heading: var(--ihi-font-display);
+  --ihi-font-programs-intro: var(--ihi-font-sans);
+  --ihi-font-programs-card-title: var(--ihi-font-display);
+  --ihi-font-programs-card-body: var(--ihi-font-sans);
+  --ihi-font-programs-card-cta: var(--ihi-font-sans);
+
+  --ihi-font-req-heading: var(--ihi-font-display);
+  --ihi-font-req-tab: var(--ihi-font-sans);
+  --ihi-font-req-card-title: var(--ihi-font-display);
+  --ihi-font-req-body: var(--ihi-font-sans);
+
+  --ihi-font-fac-heading: var(--ihi-font-display);
+  --ihi-font-fac-card-title: var(--ihi-font-display);
+  --ihi-font-fac-card-body: var(--ihi-font-sans);
+
+  --ihi-font-testi-heading: var(--ihi-font-display);
+  --ihi-font-testi-quote: var(--ihi-font-sans);
+  --ihi-font-testi-author: var(--ihi-font-sans);
+
+  --ihi-font-pricing-heading: var(--ihi-font-display);
+  --ihi-font-pricing-amount: var(--ihi-font-display);
+  --ihi-font-pricing-body: var(--ihi-font-sans);
+  --ihi-font-pricing-cta: var(--ihi-font-sans);
+
+  --ihi-font-qris-heading: var(--ihi-font-display);
+  --ihi-font-qris-body: var(--ihi-font-sans);
+
+  --ihi-font-articles-heading: var(--ihi-font-display);
+  --ihi-font-article-title: var(--ihi-font-display);
+  --ihi-font-article-excerpt: var(--ihi-font-sans);
+  --ihi-font-article-content-heading: var(--ihi-font-display);
+  --ihi-font-article-content-body: var(--ihi-font-sans);
+
+  --ihi-font-faq-heading: var(--ihi-font-display);
+  --ihi-font-faq-question: var(--ihi-font-sans);
+  --ihi-font-faq-answer: var(--ihi-font-sans);
+
+  --ihi-font-form-heading: var(--ihi-font-display);
+  --ihi-font-form-label: var(--ihi-font-sans);
+  --ihi-font-form-input: var(--ihi-font-sans);
+
+  --ihi-font-legal-heading: var(--ihi-font-display);
+  --ihi-font-legal-body: var(--ihi-font-sans);
+
+  --ihi-font-footer-banner-heading: var(--ihi-font-display);
+  --ihi-font-footer-banner-body: var(--ihi-font-sans);
+  --ihi-font-footer-heading: var(--ihi-font-display);
+  --ihi-font-footer-body: var(--ihi-font-sans);
+
   --ihi-navbar-bg: rgba(7, 20, 40, 0.92);
   --ihi-navbar-scrolled-bg: rgba(7, 20, 40, 0.97);
   --ihi-navbar-blur: 18px;
@@ -172,13 +242,24 @@ body {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ihi-input-focus) 22%, transparent);
 }
 
+/* Article Rich Content Typography */
+.ihi-prose {
+  font-family: var(--ihi-font-article-content-body);
+}
+
+.ihi-prose h1,
+.ihi-prose h2,
+.ihi-prose h3,
+.ihi-prose h4 {
+  font-family: var(--ihi-font-article-content-heading);
+  color: var(--ihi-text-primary);
+}
+
 .ihi-prose h2 {
-  font-family: var(--ihi-font-display);
   font-size: 1.5rem;
   font-weight: 700;
   margin-top: 1.75rem;
   margin-bottom: 0.75rem;
-  color: var(--ihi-text-primary);
 }
 
 .ihi-prose h3 {
@@ -186,10 +267,10 @@ body {
   font-weight: 700;
   margin-top: 1.25rem;
   margin-bottom: 0.5rem;
-  color: var(--ihi-text-primary);
 }
 
 .ihi-prose p {
+  font-family: var(--ihi-font-article-content-body);
   margin-bottom: 1rem;
   line-height: 1.8;
   color: var(--ihi-text-secondary);
@@ -197,6 +278,7 @@ body {
 
 .ihi-prose ul,
 .ihi-prose ol {
+  font-family: var(--ihi-font-article-content-body);
   margin-bottom: 1rem;
   padding-left: 1.5rem;
   color: var(--ihi-text-secondary);
@@ -211,11 +293,13 @@ body {
 }
 
 .ihi-prose li {
+  font-family: var(--ihi-font-article-content-body);
   margin-bottom: 0.45rem;
   line-height: 1.7;
 }
 
 .ihi-prose blockquote {
+  font-family: var(--ihi-font-article-content-body);
   border-left: 3px solid var(--ihi-accent-gold);
   padding-left: 1rem;
   margin: 1.25rem 0;
@@ -228,4 +312,51 @@ body {
   margin: 1.25rem 0;
   max-width: 100%;
   height: auto;
+}
+
+/* Legal Pages Rich Content Typography */
+.ihi-prose-legal {
+  font-family: var(--ihi-font-legal-body);
+}
+
+.ihi-prose-legal h1,
+.ihi-prose-legal h2,
+.ihi-prose-legal h3,
+.ihi-prose-legal h4 {
+  font-family: var(--ihi-font-legal-heading);
+}
+
+.ihi-prose-legal p,
+.ihi-prose-legal ul,
+.ihi-prose-legal ol,
+.ihi-prose-legal li,
+.ihi-prose-legal blockquote {
+  font-family: var(--ihi-font-legal-body);
+}
+
+/* Registration Form & Student Portal Scoped Typography */
+.ihi-form-scope {
+  font-family: var(--ihi-font-form-label);
+}
+
+.ihi-form-scope h1,
+.ihi-form-scope h2,
+.ihi-form-scope .font-luxury-display,
+.ihi-form-scope .ihi-form-heading {
+  font-family: var(--ihi-font-form-heading);
+}
+
+.ihi-form-scope label,
+.ihi-form-scope h3,
+.ihi-form-scope p,
+.ihi-form-scope span {
+  font-family: var(--ihi-font-form-label);
+}
+
+.ihi-form-scope input,
+.ihi-form-scope select,
+.ihi-form-scope textarea,
+.ihi-form-scope button,
+.ihi-form-scope a.ihi-form-btn {
+  font-family: var(--ihi-font-form-input);
 }

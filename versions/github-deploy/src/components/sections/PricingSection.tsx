@@ -1,11 +1,11 @@
 'use client';
 
 import React from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CheckCircle2, MessageCircle, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
 import { buildWhatsAppUrl, trackConversionEvent } from '@/lib/tracking';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export function PricingSection() {
   const { config } = useSite();
@@ -25,13 +25,19 @@ export function PricingSection() {
         <div className="text-center">
           <p
             className="text-xs font-bold uppercase tracking-[0.22em]"
-            style={{ color: 'var(--ihi-accent-gold)' }}
+            style={{
+              color: 'var(--ihi-accent-gold)',
+              fontFamily: 'var(--ihi-font-pricing-body)',
+            }}
           >
             {pricing.eyebrow}
           </p>
           <h2
-            className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-pricing-heading)',
+            }}
           >
             {pricing.title}
           </h2>
@@ -51,38 +57,60 @@ export function PricingSection() {
               style={{
                 backgroundColor: 'var(--ihi-accent-gold)',
                 color: '#071428',
+                fontFamily: 'var(--ihi-font-pricing-body)',
               }}
             >
               <Sparkles className="h-3.5 w-3.5" />
               {pricing.badgeText}
             </span>
-            <p className="font-luxury-display mt-4 text-xl font-bold sm:text-2xl">
+            <p
+              className="mt-4 text-xl font-bold sm:text-2xl"
+              style={{ fontFamily: 'var(--ihi-font-pricing-heading)' }}
+            >
               {pricing.promoHeadline}
             </p>
           </div>
 
           {/* Pricing Body */}
-          <div className="p-7 text-center sm:p-10">
+          <div
+            className="p-7 text-center sm:p-10"
+            style={{ fontFamily: 'var(--ihi-font-pricing-body)' }}
+          >
             <div className="flex flex-col items-center justify-center">
               <span
                 className="text-lg font-semibold line-through opacity-55 sm:text-xl"
-                style={{ color: 'var(--ihi-text-muted)' }}
+                style={{
+                  color: 'var(--ihi-text-muted)',
+                  fontFamily: 'var(--ihi-font-pricing-amount)',
+                }}
               >
                 {pricing.normalPrice}
               </span>
               <div
-                className="font-luxury-display mt-1 text-4xl font-bold tracking-tight sm:text-6xl"
-                style={{ color: 'var(--ihi-text-primary)' }}
+                className="mt-1 text-4xl font-bold tracking-tight sm:text-6xl"
+                style={{
+                  color: 'var(--ihi-text-primary)',
+                  fontFamily: 'var(--ihi-font-pricing-amount)',
+                }}
               >
                 {pricing.promoPrice}
               </div>
-              <p className="mt-2 text-xs font-medium italic sm:text-sm" style={{ color: 'var(--ihi-text-muted)' }}>
+              <p
+                className="mt-2 text-xs font-medium italic sm:text-sm"
+                style={{
+                  color: 'var(--ihi-text-muted)',
+                  fontFamily: 'var(--ihi-font-pricing-body)',
+                }}
+              >
                 {pricing.footnote}
               </p>
             </div>
 
             {/* Included Benefits Glass Box */}
-            <div className="ihi-glass-card mx-auto mt-8 max-w-2xl rounded-2xl p-5 text-left sm:p-6">
+            <div
+              className="ihi-glass-card mx-auto mt-8 max-w-2xl rounded-2xl p-5 text-left sm:p-6"
+              style={{ fontFamily: 'var(--ihi-font-pricing-body)' }}
+            >
               <ul className="space-y-3">
                 {pricing.includedItems.map((inc, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-sm font-medium">
@@ -96,11 +124,20 @@ export function PricingSection() {
               </ul>
             </div>
 
-            <p className="mt-7 text-sm" style={{ color: 'var(--ihi-text-secondary)' }}>
+            <p
+              className="mt-7 text-sm"
+              style={{
+                color: 'var(--ihi-text-secondary)',
+                fontFamily: 'var(--ihi-font-pricing-body)',
+              }}
+            >
               {pricing.ctaIntroText}
             </p>
 
-            <div className="mt-4 flex flex-col justify-center gap-3.5 sm:flex-row">
+            <div
+              className="mt-4 flex flex-col justify-center gap-3.5 sm:flex-row"
+              style={{ fontFamily: 'var(--ihi-font-pricing-cta)' }}
+            >
               <Link
                 href={pricing.ctaButtonHref}
                 onClick={() => trackConversionEvent('InitiateCheckout', { source: 'pricing_cta' })}
@@ -132,7 +169,10 @@ export function PricingSection() {
           </div>
 
           {/* Footer Card */}
-          <div className="ihi-footer-card px-6 py-4 text-center text-xs font-medium">
+          <div
+            className="ihi-footer-card px-6 py-4 text-center text-xs font-medium"
+            style={{ fontFamily: 'var(--ihi-font-pricing-body)' }}
+          >
             Pendaftaran dilakukan 100% online • Upload dokumen persyaratan dan pantau status langsung di Portal Siswa
           </div>
         </motion.div>

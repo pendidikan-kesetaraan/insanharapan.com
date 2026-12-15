@@ -53,14 +53,20 @@ export function Navbar() {
             )}
             <div className="min-w-0">
               <div
-                className="font-luxury-display truncate text-base font-bold tracking-tight sm:text-lg"
-                style={{ color: 'var(--ihi-navbar-title)' }}
+                className="truncate text-base font-bold tracking-tight sm:text-lg"
+                style={{
+                  color: 'var(--ihi-navbar-title)',
+                  fontFamily: 'var(--ihi-font-header-brand)',
+                }}
               >
                 {config.header.brandTitle}
               </div>
               <div
                 className="hidden truncate text-[11px] font-medium tracking-wide opacity-80 sm:block"
-                style={{ color: 'var(--ihi-navbar-link)' }}
+                style={{
+                  color: 'var(--ihi-navbar-link)',
+                  fontFamily: 'var(--ihi-font-header-subtitle)',
+                }}
               >
                 {config.header.brandSubtitle}
               </div>
@@ -73,7 +79,10 @@ export function Navbar() {
                 key={item.id}
                 href={item.href}
                 className="cursor-pointer whitespace-nowrap text-sm font-medium transition-colors duration-200 hover:opacity-100"
-                style={{ color: 'var(--ihi-navbar-link)' }}
+                style={{
+                  color: 'var(--ihi-navbar-link)',
+                  fontFamily: 'var(--ihi-font-header-menu)',
+                }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = 'var(--ihi-navbar-link-hover)';
                 }}
@@ -94,6 +103,7 @@ export function Navbar() {
                 color: 'var(--ihi-navbar-link)',
                 border: '1px solid rgba(255,255,255,0.2)',
                 backgroundColor: 'rgba(255,255,255,0.06)',
+                fontFamily: 'var(--ihi-font-header-cta)',
               }}
             >
               <UserCircle2 className="h-4 w-4" />
@@ -107,6 +117,7 @@ export function Navbar() {
                 backgroundColor: 'var(--ihi-navbar-cta-bg)',
                 color: 'var(--ihi-navbar-cta-text)',
                 border: '1px solid var(--ihi-navbar-cta-border)',
+                fontFamily: 'var(--ihi-font-header-cta)',
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.backgroundColor = 'var(--ihi-navbar-cta-hover)';
@@ -172,7 +183,10 @@ export function Navbar() {
             >
               <div>
                 <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-luxury-display text-lg font-bold">
+                  <span
+                    className="text-lg font-bold"
+                    style={{ fontFamily: 'var(--ihi-font-header-brand)' }}
+                  >
                     {config.header.brandTitle}
                   </span>
                   <button
@@ -185,7 +199,10 @@ export function Navbar() {
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
+                <div
+                  className="flex flex-col gap-1.5"
+                  style={{ fontFamily: 'var(--ihi-font-header-menu)' }}
+                >
                   {config.header.navItems.map((item) => (
                     <SmartLink
                       key={item.id}
@@ -200,6 +217,7 @@ export function Navbar() {
                     href="/portal-siswa"
                     onClick={() => setDrawerOpen(false)}
                     className="mt-2 flex items-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold"
+                    style={{ fontFamily: 'var(--ihi-font-header-cta)' }}
                   >
                     <UserCircle2 className="h-4 w-4" />
                     {config.header.portalButtonLabel}
@@ -226,6 +244,7 @@ export function Navbar() {
                   style={{
                     backgroundColor: 'var(--ihi-navbar-cta-bg)',
                     color: 'var(--ihi-navbar-cta-text)',
+                    fontFamily: 'var(--ihi-font-header-cta)',
                   }}
                 >
                   {config.header.ctaButtonLabel}

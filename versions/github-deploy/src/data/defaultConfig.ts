@@ -1,3 +1,4 @@
+import { DEFAULT_ELEMENT_FONTS } from '@/data/fontCatalog';
 import type { Article, MediaAsset, SiteConfig, ThemeTokens } from '@/types/site';
 
 export const DEFAULT_LUXURY_THEME: ThemeTokens = {
@@ -209,6 +210,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   version: 1,
   updatedAt: '2026-12-15T00:00:00.000Z',
   theme: DEFAULT_LUXURY_THEME,
+  fonts: DEFAULT_ELEMENT_FONTS,
   header: {
     brandTitle: 'Insan Harapan Indonesia',
     brandSubtitle: 'Kelas Belajar Online Kejar Paket A, B & C',
@@ -498,7 +500,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     subtitle:
       'Selesaikan pembayaran biaya pendidikan dengan cepat, aman, dan terverifikasi otomatis menggunakan Mobile Banking maupun E-Wallet pilihan Anda.',
     merchantName: 'Insan Harapan Indonesia',
-    nmid: 'ID1026000000000 (Atur di Dashboard Admin)',
+    nmid: 'QRIS Resmi Nasional — Insan Harapan Indonesia',
     amountLabel: 'Biaya Promo Gelombang 1: Rp3.950.000*',
     qrisImageUrl: '',
     qrisImageAlt: 'Kode QRIS Resmi Pembayaran Insan Harapan Indonesia',

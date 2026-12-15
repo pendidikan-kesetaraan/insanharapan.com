@@ -1,10 +1,10 @@
 'use client';
 
 import React from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, GraduationCap, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { buildWhatsAppUrl, trackConversionEvent } from '@/lib/tracking';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export function Footer() {
   const { config, resolveAssetUrl } = useSite();
@@ -12,7 +12,13 @@ export function Footer() {
   const logoSrc = config.header.logoUrl ? resolveAssetUrl(config.header.logoUrl) : '';
 
   return (
-    <footer style={{ backgroundColor: 'var(--ihi-footer-bg)', color: 'var(--ihi-footer-text)' }}>
+    <footer
+      style={{
+        backgroundColor: 'var(--ihi-footer-bg)',
+        color: 'var(--ihi-footer-text)',
+        fontFamily: 'var(--ihi-font-footer-body)',
+      }}
+    >
       {/* Top Luxury CTA Card inside Footer */}
       <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div
@@ -21,24 +27,37 @@ export function Footer() {
             backgroundColor: 'var(--ihi-footer-top-card-bg)',
             color: 'var(--ihi-footer-top-card-text)',
             border: '1px solid rgba(201,162,77,0.28)',
+            fontFamily: 'var(--ihi-font-footer-banner-body)',
           }}
         >
           <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <p
                 className="mb-2 text-xs font-semibold uppercase tracking-[0.2em]"
-                style={{ color: 'var(--ihi-footer-heading)' }}
+                style={{
+                  color: 'var(--ihi-footer-heading)',
+                  fontFamily: 'var(--ihi-font-footer-banner-body)',
+                }}
               >
                 Insan Harapan Indonesia
               </p>
-              <h2 className="font-luxury-display text-2xl font-bold leading-snug sm:text-3xl">
+              <h2
+                className="text-2xl font-bold leading-snug sm:text-3xl"
+                style={{ fontFamily: 'var(--ihi-font-footer-banner-heading)' }}
+              >
                 {config.footer.topBannerTitle}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed opacity-85 sm:text-base">
+              <p
+                className="mt-2.5 text-sm leading-relaxed opacity-85 sm:text-base"
+                style={{ fontFamily: 'var(--ihi-font-footer-banner-body)' }}
+              >
                 {config.footer.topBannerSubtitle}
               </p>
             </div>
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <div
+              className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+              style={{ fontFamily: 'var(--ihi-font-footer-banner-body)' }}
+            >
               <Link
                 href="/daftar"
                 onClick={() => trackConversionEvent('InitiateCheckout', { source: 'footer_banner' })}
@@ -93,16 +112,25 @@ export function Footer() {
                 </div>
               )}
               <span
-                className="font-luxury-display text-xl font-bold"
-                style={{ color: 'var(--ihi-footer-top-card-text)' }}
+                className="text-xl font-bold"
+                style={{
+                  color: 'var(--ihi-footer-top-card-text)',
+                  fontFamily: 'var(--ihi-font-footer-heading)',
+                }}
               >
                 {config.header.brandTitle}
               </span>
             </div>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed opacity-90">
+            <p
+              className="mt-4 max-w-lg text-sm leading-relaxed opacity-90"
+              style={{ fontFamily: 'var(--ihi-font-footer-body)' }}
+            >
               {config.footer.shortDescription}
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 text-xs">
+            <div
+              className="mt-5 flex flex-wrap gap-3 text-xs"
+              style={{ fontFamily: 'var(--ihi-font-footer-body)' }}
+            >
               <Link
                 href="/kebijakan-privacy"
                 className="underline-offset-4 transition-colors hover:underline"
@@ -133,11 +161,17 @@ export function Footer() {
           <div>
             <h3
               className="text-xs font-bold uppercase tracking-[0.2em]"
-              style={{ color: 'var(--ihi-footer-heading)' }}
+              style={{
+                color: 'var(--ihi-footer-heading)',
+                fontFamily: 'var(--ihi-font-footer-heading)',
+              }}
             >
               Navigasi Cepat
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul
+              className="mt-4 space-y-2.5 text-sm"
+              style={{ fontFamily: 'var(--ihi-font-footer-body)' }}
+            >
               {config.header.navItems.map((item) => (
                 <li key={item.id}>
                   <Link
@@ -165,11 +199,17 @@ export function Footer() {
             <div>
               <h3
                 className="text-xs font-bold uppercase tracking-[0.2em]"
-                style={{ color: 'var(--ihi-footer-heading)' }}
+                style={{
+                  color: 'var(--ihi-footer-heading)',
+                  fontFamily: 'var(--ihi-font-footer-heading)',
+                }}
               >
                 {config.footer.addressLabel}
               </h3>
-              <p className="mt-3 flex items-start gap-2.5 text-sm leading-relaxed">
+              <p
+                className="mt-3 flex items-start gap-2.5 text-sm leading-relaxed"
+                style={{ fontFamily: 'var(--ihi-font-footer-body)' }}
+              >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--ihi-footer-heading)' }} />
                 <span>{config.footer.address}</span>
               </p>
@@ -177,11 +217,17 @@ export function Footer() {
             <div>
               <h3
                 className="text-xs font-bold uppercase tracking-[0.2em]"
-                style={{ color: 'var(--ihi-footer-heading)' }}
+                style={{
+                  color: 'var(--ihi-footer-heading)',
+                  fontFamily: 'var(--ihi-font-footer-heading)',
+                }}
               >
                 {config.footer.contactLabel}
               </h3>
-              <div className="mt-3 space-y-2 text-sm">
+              <div
+                className="mt-3 space-y-2 text-sm"
+                style={{ fontFamily: 'var(--ihi-font-footer-body)' }}
+              >
                 <a
                   href={waUrl}
                   target="_blank"
@@ -216,6 +262,7 @@ export function Footer() {
           backgroundColor: 'var(--ihi-footer-copyright-bg)',
           color: 'var(--ihi-footer-copyright-text)',
           borderColor: 'var(--ihi-footer-divider)',
+          fontFamily: 'var(--ihi-font-footer-body)',
         }}
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">

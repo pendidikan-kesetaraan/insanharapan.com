@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CheckCircle2, FileCheck2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSite } from '@/context/SiteContext';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export function RequirementsSection() {
   const { config } = useSite();
@@ -23,17 +23,29 @@ export function RequirementsSection() {
         <div className="mx-auto max-w-2xl text-center">
           <p
             className="text-xs font-bold uppercase tracking-[0.22em]"
-            style={{ color: 'var(--ihi-accent-gold)' }}
+            style={{
+              color: 'var(--ihi-accent-gold)',
+              fontFamily: 'var(--ihi-font-req-tab)',
+            }}
           >
             {requirements.eyebrow}
           </p>
           <h2
-            className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-req-heading)',
+            }}
           >
             {requirements.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ihi-text-secondary)' }}>
+          <p
+            className="mt-3 text-sm leading-relaxed sm:text-base"
+            style={{
+              color: 'var(--ihi-text-secondary)',
+              fontFamily: 'var(--ihi-font-req-tab)',
+            }}
+          >
             {requirements.subtitle}
           </p>
         </div>
@@ -63,6 +75,7 @@ export function RequirementsSection() {
                     : 'var(--ihi-tab-inactive-text)',
                   border: `1px solid ${isActive ? 'var(--ihi-accent-gold)' : 'var(--ihi-card-border)'}`,
                   boxShadow: isActive ? '0 10px 26px -10px rgba(11,31,58,0.35)' : 'none',
+                  fontFamily: 'var(--ihi-font-req-tab)',
                 }}
               >
                 {group.tabLabel}
@@ -81,6 +94,7 @@ export function RequirementsSection() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.28 }}
               className="ihi-card mt-8 overflow-hidden rounded-3xl"
+              style={{ fontFamily: 'var(--ihi-font-req-body)' }}
             >
               <div className="ihi-header-card flex flex-col items-start justify-between gap-3 px-6 py-5 sm:flex-row sm:items-center sm:px-8">
                 <div className="flex items-center gap-3">
@@ -93,7 +107,10 @@ export function RequirementsSection() {
                   >
                     <FileCheck2 className="h-5 w-5" />
                   </div>
-                  <h3 className="font-luxury-display text-lg font-bold sm:text-xl">
+                  <h3
+                    className="text-lg font-bold sm:text-xl"
+                    style={{ fontFamily: 'var(--ihi-font-req-card-title)' }}
+                  >
                     {activeGroup.title}
                   </h3>
                 </div>
@@ -102,6 +119,7 @@ export function RequirementsSection() {
                   style={{
                     backgroundColor: 'rgba(255,255,255,0.12)',
                     color: 'var(--ihi-header-card-subtext)',
+                    fontFamily: 'var(--ihi-font-req-body)',
                   }}
                 >
                   Upload Langsung Secara Online
@@ -125,7 +143,10 @@ export function RequirementsSection() {
                       />
                       <span
                         className="text-sm font-semibold leading-relaxed sm:text-base"
-                        style={{ color: 'var(--ihi-text-primary)' }}
+                        style={{
+                          color: 'var(--ihi-text-primary)',
+                          fontFamily: 'var(--ihi-font-req-body)',
+                        }}
                       >
                         {item}
                       </span>
@@ -134,7 +155,10 @@ export function RequirementsSection() {
                 </ul>
               </div>
 
-              <div className="ihi-footer-card flex flex-col items-start justify-between gap-4 px-6 py-4 sm:flex-row sm:items-center sm:px-8">
+              <div
+                className="ihi-footer-card flex flex-col items-start justify-between gap-4 px-6 py-4 sm:flex-row sm:items-center sm:px-8"
+                style={{ fontFamily: 'var(--ihi-font-req-body)' }}
+              >
                 <p className="text-xs sm:text-sm">
                   Semua dokumen dapat langsung diunggah pada formulir pendaftaran online (format gambar/PDF).
                 </p>

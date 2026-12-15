@@ -2,13 +2,13 @@
 
 import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowLeft, CalendarDays, User } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
 import { useSite } from '@/context/SiteContext';
 import { sanitizeHtml } from '@/lib/sanitize';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 function ArticleDetailInner() {
   const params = useSearchParams();
@@ -19,7 +19,7 @@ function ArticleDetailInner() {
 
   if (!article) {
     return (
-      <div className="py-20 text-center">
+      <div className="py-20 text-center" style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}>
         <p className="text-base font-semibold">Artikel tidak ditemukan.</p>
         <Link href="/artikel" className="mt-4 inline-block text-sm font-bold underline">
           Kembali ke Daftar Artikel
@@ -29,17 +29,26 @@ function ArticleDetailInner() {
   }
 
   return (
-    <article className="mx-auto max-w-4xl">
+    <article
+      className="mx-auto max-w-4xl"
+      style={{ fontFamily: 'var(--ihi-font-article-content-body)' }}
+    >
       <Link
         href="/artikel"
         className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider opacity-75 hover:opacity-100"
-        style={{ color: 'var(--ihi-text-primary)' }}
+        style={{
+          color: 'var(--ihi-text-primary)',
+          fontFamily: 'var(--ihi-font-article-excerpt)',
+        }}
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Kembali ke Artikel
       </Link>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 text-xs">
+      <div
+        className="mt-5 flex flex-wrap items-center gap-3 text-xs"
+        style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
+      >
         <span
           className="rounded-full px-3 py-1 font-bold"
           style={{
@@ -60,8 +69,11 @@ function ArticleDetailInner() {
       </div>
 
       <h1
-        className="font-luxury-display mt-4 text-3xl font-bold leading-tight sm:text-4xl"
-        style={{ color: 'var(--ihi-text-primary)' }}
+        className="mt-4 text-3xl font-bold leading-tight sm:text-4xl"
+        style={{
+          color: 'var(--ihi-text-primary)',
+          fontFamily: 'var(--ihi-font-article-title)',
+        }}
       >
         {article.title}
       </h1>
@@ -83,10 +95,22 @@ function ArticleDetailInner() {
 
       <div className="ihi-card mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:p-8">
         <div>
-          <h3 className="font-luxury-display text-xl font-bold" style={{ color: 'var(--ihi-text-primary)' }}>
+          <h3
+            className="text-xl font-bold"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-article-content-heading)',
+            }}
+          >
             Siap Melanjutkan Pendidikan Setara SD, SMP, atau SMA?
           </h3>
-          <p className="mt-1 text-sm" style={{ color: 'var(--ihi-text-secondary)' }}>
+          <p
+            className="mt-1 text-sm"
+            style={{
+              color: 'var(--ihi-text-secondary)',
+              fontFamily: 'var(--ihi-font-article-content-body)',
+            }}
+          >
             Daftar online sekarang untuk mengamankan kuota Promo Gelombang 1 Insan Harapan Indonesia.
           </p>
         </div>
@@ -96,6 +120,7 @@ function ArticleDetailInner() {
           style={{
             backgroundColor: 'var(--ihi-primary-btn-bg)',
             color: 'var(--ihi-primary-btn-text)',
+            fontFamily: 'var(--ihi-font-article-excerpt)',
           }}
         >
           Daftar Online Sekarang
