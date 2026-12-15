@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CalendarDays, Search } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/layout/FloatingWhatsApp';
 import { useSite } from '@/context/SiteContext';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export default function ArtikelIndexPage() {
   const { config, articles, resolveAssetUrl } = useSite();
@@ -28,22 +28,37 @@ export default function ArtikelIndexPage() {
   return (
     <div className="flex min-h-screen flex-col" style={{ backgroundColor: 'var(--ihi-page-bg)' }}>
       <Navbar />
-      <main className="flex-1 py-14 sm:py-16">
+      <main
+        className="flex-1 py-14 sm:py-16"
+        style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p
               className="text-xs font-bold uppercase tracking-[0.22em]"
-              style={{ color: 'var(--ihi-accent-gold)' }}
+              style={{
+                color: 'var(--ihi-accent-gold)',
+                fontFamily: 'var(--ihi-font-article-excerpt)',
+              }}
             >
               {config.articlesSection.eyebrow}
             </p>
             <h1
-              className="font-luxury-display mt-3 text-3xl font-bold sm:text-5xl"
-              style={{ color: 'var(--ihi-text-primary)' }}
+              className="mt-3 text-3xl font-bold sm:text-5xl"
+              style={{
+                color: 'var(--ihi-text-primary)',
+                fontFamily: 'var(--ihi-font-articles-heading)',
+              }}
             >
               {config.articlesSection.title}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ihi-text-secondary)' }}>
+            <p
+              className="mt-3 text-sm leading-relaxed sm:text-base"
+              style={{
+                color: 'var(--ihi-text-secondary)',
+                fontFamily: 'var(--ihi-font-article-excerpt)',
+              }}
+            >
               {config.articlesSection.subtitle}
             </p>
           </div>
@@ -64,6 +79,7 @@ export default function ArtikelIndexPage() {
                         ? 'var(--ihi-tab-active-text)'
                         : 'var(--ihi-tab-inactive-text)',
                     border: '1px solid var(--ihi-card-border)',
+                    fontFamily: 'var(--ihi-font-article-excerpt)',
                   }}
                 >
                   {cat}
@@ -77,6 +93,7 @@ export default function ArtikelIndexPage() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari artikel..."
                 className="ihi-input w-full rounded-xl py-2.5 pl-4 pr-10 text-sm"
+                style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             </div>
@@ -93,7 +110,10 @@ export default function ArtikelIndexPage() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between gap-2 text-xs">
+                  <div
+                    className="flex items-center justify-between gap-2 text-xs"
+                    style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
+                  >
                     <span
                       className="rounded-full px-3 py-1 font-bold"
                       style={{
@@ -109,16 +129,28 @@ export default function ArtikelIndexPage() {
                     </span>
                   </div>
                   <h2
-                    className="font-luxury-display mt-3.5 text-xl font-bold leading-snug"
-                    style={{ color: 'var(--ihi-text-primary)' }}
+                    className="mt-3.5 text-xl font-bold leading-snug"
+                    style={{
+                      color: 'var(--ihi-text-primary)',
+                      fontFamily: 'var(--ihi-font-article-title)',
+                    }}
                   >
                     {article.title}
                   </h2>
-                  <p className="mt-2.5 flex-1 text-sm leading-relaxed" style={{ color: 'var(--ihi-text-secondary)' }}>
+                  <p
+                    className="mt-2.5 flex-1 text-sm leading-relaxed"
+                    style={{
+                      color: 'var(--ihi-text-secondary)',
+                      fontFamily: 'var(--ihi-font-article-excerpt)',
+                    }}
+                  >
                     {article.excerpt}
                   </p>
                 </div>
-                <div className="ihi-footer-card px-6 py-4">
+                <div
+                  className="ihi-footer-card px-6 py-4"
+                  style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
+                >
                   <Link
                     href={`/artikel/detail?slug=${encodeURIComponent(article.slug)}`}
                     className="inline-flex items-center gap-1.5 text-sm font-bold"

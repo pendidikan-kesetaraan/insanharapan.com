@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
 import { DEFAULT_LUXURY_THEME, LUXURY_THEME_PRESETS } from '@/data/defaultConfig';
+import { FONT_CATALOG } from '@/data/fontCatalog';
 import type { BodyFontOption, DisplayFontOption, ThemeTokens } from '@/types/site';
 
 interface ColorField {
@@ -21,22 +22,21 @@ interface ColorField {
   unit?: string;
 }
 
-const DISPLAY_FONTS: { value: DisplayFontOption; tag: string; sample: string; family: string }[] = [
-  { value: 'Playfair Display', tag: 'Luxury Editorial Serif', sample: 'Insan Harapan', family: "'Playfair Display', Georgia, serif" },
-  { value: 'Cormorant Garamond', tag: 'High-Prestige Serif', sample: 'Insan Harapan', family: "'Cormorant Garamond', Georgia, serif" },
-  { value: 'Lora', tag: 'Warm Academic Serif', sample: 'Insan Harapan', family: "'Lora', Georgia, serif" },
-  { value: 'Montserrat', tag: 'Bold Modern Geometric', sample: 'Insan Harapan', family: "'Montserrat', sans-serif" },
-  { value: 'Poppins', tag: 'Friendly Contemporary', sample: 'Insan Harapan', family: "'Poppins', sans-serif" },
-  { value: 'Plus Jakarta Sans', tag: 'Clean Modern Sans', sample: 'Insan Harapan', family: "'Plus Jakarta Sans', sans-serif" },
-];
+const DISPLAY_FONTS: { value: DisplayFontOption; tag: string; sample: string; family: string }[] =
+  FONT_CATALOG.map((f) => ({
+    value: f.value,
+    tag: f.tag,
+    sample: 'Insan Harapan',
+    family: f.stack,
+  }));
 
-const BODY_FONTS: { value: BodyFontOption; tag: string; family: string }[] = [
-  { value: 'Plus Jakarta Sans', tag: 'Modern & Tajam (Default)', family: "'Plus Jakarta Sans', sans-serif" },
-  { value: 'Inter', tag: 'Sangat Bersih di Mobile', family: "'Inter', sans-serif" },
-  { value: 'DM Sans', tag: 'Elegan & Ringan', family: "'DM Sans', sans-serif" },
-  { value: 'Poppins', tag: 'Modern & Bulat Ramah', family: "'Poppins', sans-serif" },
-  { value: 'Nunito Sans', tag: 'Hangat & Mudah Dibaca', family: "'Nunito Sans', sans-serif" },
-];
+const BODY_FONTS: { value: BodyFontOption; tag: string; family: string }[] = FONT_CATALOG.map(
+  (f) => ({
+    value: f.value,
+    tag: f.tag,
+    family: f.stack,
+  })
+);
 
 const COLOR_GROUPS: { id: string; title: string; subtitle: string; fields: ColorField[] }[] = [
   {

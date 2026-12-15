@@ -6,6 +6,7 @@ import {
   DEFAULT_MEDIA_ASSETS,
   DEFAULT_SITE_CONFIG,
 } from '@/data/defaultConfig';
+import type { ElementFontChoice, ElementFontKey, ElementFonts } from '@/data/fontCatalog';
 import { activeAdapter } from '@/lib/activeAdapter';
 import { applyThemeToRoot } from '@/lib/themeCss';
 import type {
@@ -17,6 +18,13 @@ import type {
   UploadedFileRef,
 } from '@/types/site';
 
+export type AdminPreviewPageTarget =
+  | 'home'
+  | 'articles'
+  | 'article-detail'
+  | 'daftar'
+  | 'legal';
+
 interface SiteContextValue {
   config: SiteConfig;
   articles: Article[];
@@ -25,11 +33,16 @@ interface SiteContextValue {
   loading: boolean;
   storageLabel: string;
   adapterMode: 'github' | 'vps';
+  previewPageTarget: AdminPreviewPageTarget;
+  previewSectionAnchor: string | null;
+  setAdminPreviewFocus: (page: AdminPreviewPageTarget, sectionId?: string | null) => void;
   resolveAssetUrl: (url: string) => string;
   setLiveConfig: (next: SiteConfig) => void;
   updateConfig: (next: SiteConfig) => Promise<void>;
   patchConfig: (updater: (prev: SiteConfig) => SiteConfig) => Promise<void>;
   updateThemeToken: <K extends keyof ThemeTokens>(key: K, value: ThemeTokens[K]) => void;
+  updateElementFont: (key: ElementFontKey, value: ElementFontChoice) => void;
+  updateElementFontsBatch: (patch: Partial<ElementFonts>) => void;
   commitCurrentConfig: () => Promise<void>;
   resetToDefaultConfig: () => Promise<void>;
   refreshAll: () => Promise<void>;
@@ -77,6 +90,16 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   const [registrations, setRegistrations] = useState<StudentRegistration[]>([]);
   const [media, setMedia] = useState<MediaAsset[]>(DEFAULT_MEDIA_ASSETS);
   const [loading, setLoading] = useState(true);
+  const [previewPageTarget, setPreviewPageTarget] = useState<AdminPreviewPageTarget>('home');
+  const [previewSectionAnchor, setPreviewSectionAnchor] = useState<string | null>(null);
+
+  const setAdminPreviewFocus = useCallback(
+    (page: AdminPreviewPageTarget, sectionId?: string | null) => {
+      setPreviewPageTarget(page);
+      setPreviewSectionAnchor(sectionId ?? null);
+    },
+    []
+  );
 
   const refreshAll = useCallback(async () => {
     try {
@@ -87,7 +110,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         activeAdapter.listMedia().catch(() => DEFAULT_MEDIA_ASSETS),
       ]);
       setConfig(cfg);
-      applyThemeToRoot(cfg.theme);
+      applyThemeToRoot(cfg.theme, cfg.fonts);
       setArticles(arts);
       setRegistrations(regs);
       setMedia(med);
@@ -97,8 +120,8 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    applyThemeToRoot(config.theme);
-  }, [config.theme]);
+    applyThemeToRoot(config.theme, config.fonts);
+  }, [config.theme, config.fonts]);
 
   useEffect(() => {
     refreshAll();
@@ -106,19 +129,19 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   const setLiveConfig = useCallback((next: SiteConfig) => {
     setConfig(next);
-    applyThemeToRoot(next.theme);
+    applyThemeToRoot(next.theme, next.fonts);
   }, []);
 
   const updateConfig = useCallback(async (next: SiteConfig) => {
     setConfig(next);
-    applyThemeToRoot(next.theme);
+    applyThemeToRoot(next.theme, next.fonts);
     await activeAdapter.saveConfig(next);
   }, []);
 
   const patchConfig = useCallback(async (updater: (prev: SiteConfig) => SiteConfig) => {
     setConfig((prev) => {
       const next = updater(prev);
-      applyThemeToRoot(next.theme);
+      applyThemeToRoot(next.theme, next.fonts);
       void activeAdapter.saveConfig(next);
       return next;
     });
@@ -134,12 +157,40 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
             [key]: value,
           },
         };
-        applyThemeToRoot(next.theme);
+        applyThemeToRoot(next.theme, next.fonts);
         return next;
       });
     },
     []
   );
+
+  const updateElementFont = useCallback((key: ElementFontKey, value: ElementFontChoice) => {
+    setConfig((prev) => {
+      const next: SiteConfig = {
+        ...prev,
+        fonts: {
+          ...prev.fonts,
+          [key]: value,
+        },
+      };
+      applyThemeToRoot(next.theme, next.fonts);
+      return next;
+    });
+  }, []);
+
+  const updateElementFontsBatch = useCallback((patch: Partial<ElementFonts>) => {
+    setConfig((prev) => {
+      const next: SiteConfig = {
+        ...prev,
+        fonts: {
+          ...prev.fonts,
+          ...patch,
+        },
+      };
+      applyThemeToRoot(next.theme, next.fonts);
+      return next;
+    });
+  }, []);
 
   const commitCurrentConfig = useCallback(async () => {
     await activeAdapter.saveConfig(config);
@@ -225,11 +276,16 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         loading,
         storageLabel: activeAdapter.getStorageLabel(),
         adapterMode: activeAdapter.mode,
+        previewPageTarget,
+        previewSectionAnchor,
+        setAdminPreviewFocus,
         resolveAssetUrl: resolvePublicAsset,
         setLiveConfig,
         updateConfig,
         patchConfig,
         updateThemeToken,
+        updateElementFont,
+        updateElementFontsBatch,
         commitCurrentConfig,
         resetToDefaultConfig,
         refreshAll,

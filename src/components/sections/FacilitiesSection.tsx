@@ -29,17 +29,29 @@ export function FacilitiesSection() {
         <div className="mx-auto max-w-2xl text-center">
           <p
             className="text-xs font-bold uppercase tracking-[0.22em]"
-            style={{ color: 'var(--ihi-accent-gold)' }}
+            style={{
+              color: 'var(--ihi-accent-gold)',
+              fontFamily: 'var(--ihi-font-fac-card-body)',
+            }}
           >
             {facilities.eyebrow}
           </p>
           <h2
-            className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-fac-heading)',
+            }}
           >
             {facilities.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ihi-text-secondary)' }}>
+          <p
+            className="mt-3 text-sm leading-relaxed sm:text-base"
+            style={{
+              color: 'var(--ihi-text-secondary)',
+              fontFamily: 'var(--ihi-font-fac-card-body)',
+            }}
+          >
             {facilities.subtitle}
           </p>
         </div>
@@ -68,23 +80,32 @@ export function FacilitiesSection() {
                       <Icon className="h-6 w-6" />
                     </div>
                     <span
-                      className="font-luxury-display text-3xl font-bold opacity-25"
-                      style={{ color: 'var(--ihi-accent-gold)' }}
+                      className="text-3xl font-bold opacity-25"
+                      style={{
+                        color: 'var(--ihi-accent-gold)',
+                        fontFamily: 'var(--ihi-font-fac-card-title)',
+                      }}
                     >
                       {item.number}
                     </span>
                   </div>
 
                   <h3
-                    className="font-luxury-display mt-5 text-xl font-bold sm:text-2xl"
-                    style={{ color: 'var(--ihi-text-primary)' }}
+                    className="mt-5 text-xl font-bold sm:text-2xl"
+                    style={{
+                      color: 'var(--ihi-text-primary)',
+                      fontFamily: 'var(--ihi-font-fac-card-title)',
+                    }}
                   >
                     {item.title}
                   </h3>
 
                   <p
                     className="mt-3 text-sm leading-relaxed sm:text-base"
-                    style={{ color: 'var(--ihi-text-secondary)' }}
+                    style={{
+                      color: 'var(--ihi-text-secondary)',
+                      fontFamily: 'var(--ihi-font-fac-card-body)',
+                    }}
                   >
                     {item.description}
                   </p>
@@ -96,6 +117,7 @@ export function FacilitiesSection() {
                     style={{
                       backgroundColor: 'var(--ihi-footer-card-bg)',
                       border: '1px solid var(--ihi-footer-card-border)',
+                      fontFamily: 'var(--ihi-font-fac-card-body)',
                     }}
                   >
                     {item.extraListTitle ? (

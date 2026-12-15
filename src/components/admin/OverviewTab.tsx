@@ -8,6 +8,7 @@ import {
   GraduationCap,
   Image as ImageIcon,
   Palette,
+  Type,
   Users,
 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
@@ -78,8 +79,16 @@ export function OverviewTab({ onNavigateTab }: OverviewTabProps) {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => onNavigateTab('theme')}
+            onClick={() => onNavigateTab('fonts')}
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#C9A24D] px-4 py-2.5 text-xs font-bold text-[#071428] hover:bg-[#DEC074]"
+          >
+            <Type className="h-4 w-4" />
+            Ubah Font Semua Teks
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('theme')}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20"
           >
             <Palette className="h-4 w-4" />
             Ubah Warna Elemen

@@ -30,6 +30,10 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
     config.hero.whatsappNumber,
     'Halo Admin Insan Harapan Indonesia, saya ingin konfirmasi pembayaran melalui QRIS untuk program Kejar Paket A/B/C.'
   );
+  const waRequestQrisUrl = buildWhatsAppUrl(
+    config.hero.whatsappNumber,
+    'Halo Admin Insan Harapan Indonesia, mohon kirimkan Kode QRIS resmi untuk pembayaran pendaftaran Kejar Paket A/B/C.'
+  );
 
   const qrisLightboxItems = qrisImgSrc
     ? [
@@ -51,26 +55,38 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
     <section
       id={compact ? 'panduan-qris-daftar' : 'pembayaran'}
       className={compact ? '' : 'scroll-mt-24 py-20 sm:py-24'}
-      style={compact ? undefined : { backgroundColor: 'var(--ihi-page-bg)' }}
+      style={{
+        ...(compact ? {} : { backgroundColor: 'var(--ihi-page-bg)' }),
+        fontFamily: 'var(--ihi-font-qris-body)',
+      }}
     >
       <div className={compact ? '' : 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8'}>
         {!compact ? (
           <div className="mx-auto max-w-2xl text-center">
             <p
               className="text-xs font-bold uppercase tracking-[0.22em]"
-              style={{ color: 'var(--ihi-accent-gold)' }}
+              style={{
+                color: 'var(--ihi-accent-gold)',
+                fontFamily: 'var(--ihi-font-qris-body)',
+              }}
             >
               {qris.eyebrow}
             </p>
             <h2
-              className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: 'var(--ihi-text-primary)' }}
+              className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+              style={{
+                color: 'var(--ihi-text-primary)',
+                fontFamily: 'var(--ihi-font-qris-heading)',
+              }}
             >
               {qris.title}
             </h2>
             <p
               className="mt-3 text-sm leading-relaxed sm:text-base"
-              style={{ color: 'var(--ihi-text-secondary)' }}
+              style={{
+                color: 'var(--ihi-text-secondary)',
+                fontFamily: 'var(--ihi-font-qris-body)',
+              }}
             >
               {qris.subtitle}
             </p>
@@ -84,7 +100,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
           transition={{ duration: 0.45 }}
           className={`grid grid-cols-1 gap-7 lg:grid-cols-12 ${compact ? '' : 'mt-12'}`}
         >
-          {/* Left: Official QRIS Visual Card */}
+          {/* Left: Official QRIS Visual Card (100% Student-Facing — zero Admin Upload buttons) */}
           <div className="ihi-card flex flex-col overflow-hidden rounded-3xl lg:col-span-5">
             <div className="ihi-header-card flex items-center justify-between px-6 py-4">
               <div className="flex items-center gap-2.5">
@@ -98,10 +114,18 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                   <QrCode className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-luxury-display text-base font-bold">
+                  <div
+                    className="text-base font-bold"
+                    style={{ fontFamily: 'var(--ihi-font-qris-heading)' }}
+                  >
                     QRIS Resmi Nasional
                   </div>
-                  <div className="text-[11px] opacity-80">{qris.merchantName}</div>
+                  <div
+                    className="text-[11px] opacity-80"
+                    style={{ fontFamily: 'var(--ihi-font-qris-body)' }}
+                  >
+                    {qris.merchantName}
+                  </div>
                 </div>
               </div>
               <span
@@ -109,6 +133,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                 style={{
                   backgroundColor: 'var(--ihi-accent-gold)',
                   color: '#071428',
+                  fontFamily: 'var(--ihi-font-qris-body)',
                 }}
               >
                 Scan &amp; Bayar
@@ -128,6 +153,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                     type="button"
                     onClick={() => setLightboxOpen(true)}
                     className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-200"
+                    style={{ fontFamily: 'var(--ihi-font-qris-body)' }}
                   >
                     <Maximize2 className="h-3.5 w-3.5" />
                     Perbesar Gambar QRIS
@@ -135,9 +161,9 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                 </div>
               ) : (
                 <div
-                  className="flex w-full max-w-[290px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-7"
+                  className="flex w-full max-w-[290px] flex-col items-center justify-center rounded-2xl border p-7"
                   style={{
-                    borderColor: 'var(--ihi-accent-gold)',
+                    borderColor: 'var(--ihi-border-color)',
                     backgroundColor: 'var(--ihi-page-bg)',
                   }}
                 >
@@ -152,40 +178,63 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                   </div>
                   <p
                     className="mt-4 text-sm font-bold"
-                    style={{ color: 'var(--ihi-text-primary)' }}
-                  >
-                    Gambar QRIS Siap Diunggah
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed" style={{ color: 'var(--ihi-text-muted)' }}>
-                    Admin dapat mengunggah gambar kode QRIS resmi langsung melalui{' '}
-                    <strong>Dashboard Admin → Edit Teks &amp; QRIS</strong> atau{' '}
-                    <strong>Media Manager</strong>.
-                  </p>
-                  <SmartLink
-                    href="/admin"
-                    className="mt-4 inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"
                     style={{
-                      backgroundColor: 'var(--ihi-primary-btn-bg)',
-                      color: 'var(--ihi-primary-btn-text)',
+                      color: 'var(--ihi-text-primary)',
+                      fontFamily: 'var(--ihi-font-qris-heading)',
                     }}
                   >
-                    Upload Gambar QRIS di Admin
-                  </SmartLink>
+                    Kode QRIS Resmi {qris.merchantName}
+                  </p>
+                  <p
+                    className="mt-1.5 text-xs leading-relaxed"
+                    style={{
+                      color: 'var(--ihi-text-muted)',
+                      fontFamily: 'var(--ihi-font-qris-body)',
+                    }}
+                  >
+                    Pembayaran resmi mendukung seluruh Mobile Banking &amp; E-Wallet melalui QRIS atas nama{' '}
+                    <strong>{qris.merchantName}</strong>. Hubungi layanan resmi kami di bawah ini jika membutuhkan bantuan kode pembayaran.
+                  </p>
+                  <a
+                    href={waRequestQrisUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackConversionEvent('Contact', { source: 'qris_request_wa' })}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold transition-transform hover:-translate-y-0.5"
+                    style={{
+                      backgroundColor: 'var(--ihi-wa-btn-bg)',
+                      color: 'var(--ihi-wa-btn-text)',
+                      fontFamily: 'var(--ihi-font-qris-body)',
+                    }}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Minta Kode QRIS via WhatsApp
+                  </a>
                 </div>
               )}
 
-              <div className="mt-5 w-full rounded-2xl border p-3.5 text-left text-xs" style={{ borderColor: 'var(--ihi-border-color)', backgroundColor: 'var(--ihi-page-bg)' }}>
+              <div
+                className="mt-5 w-full rounded-2xl border p-3.5 text-left text-xs"
+                style={{
+                  borderColor: 'var(--ihi-border-color)',
+                  backgroundColor: 'var(--ihi-page-bg)',
+                  fontFamily: 'var(--ihi-font-qris-body)',
+                }}
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span style={{ color: 'var(--ihi-text-muted)' }}>Merchant:</span>
                   <strong style={{ color: 'var(--ihi-text-primary)' }}>{qris.merchantName}</strong>
                 </div>
                 <div className="mt-1.5 flex items-center justify-between gap-2">
                   <span style={{ color: 'var(--ihi-text-muted)' }}>NMID:</span>
-                  <strong className="font-mono text-[11px]" style={{ color: 'var(--ihi-text-primary)' }}>
+                  <strong className="text-[11px]" style={{ color: 'var(--ihi-text-primary)' }}>
                     {qris.nmid}
                   </strong>
                 </div>
-                <div className="mt-1.5 flex items-center justify-between gap-2 border-t pt-1.5" style={{ borderColor: 'var(--ihi-border-color)' }}>
+                <div
+                  className="mt-1.5 flex items-center justify-between gap-2 border-t pt-1.5"
+                  style={{ borderColor: 'var(--ihi-border-color)' }}
+                >
                   <span style={{ color: 'var(--ihi-text-muted)' }}>Info Nominal:</span>
                   <strong style={{ color: 'var(--ihi-accent-gold)' }}>{qris.amountLabel}</strong>
                 </div>
@@ -201,6 +250,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                   style={{
                     backgroundColor: 'var(--ihi-footer-card-btn-bg)',
                     color: 'var(--ihi-footer-card-btn-text)',
+                    fontFamily: 'var(--ihi-font-qris-body)',
                   }}
                 >
                   <Download className="h-4 w-4" />
@@ -225,12 +275,21 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                 </div>
                 <div>
                   <h3
-                    className="font-luxury-display text-xl font-bold"
-                    style={{ color: 'var(--ihi-text-primary)' }}
+                    className="text-xl font-bold"
+                    style={{
+                      color: 'var(--ihi-text-primary)',
+                      fontFamily: 'var(--ihi-font-qris-heading)',
+                    }}
                   >
                     Langkah Pembayaran via QRIS
                   </h3>
-                  <p className="text-xs" style={{ color: 'var(--ihi-text-muted)' }}>
+                  <p
+                    className="text-xs"
+                    style={{
+                      color: 'var(--ihi-text-muted)',
+                      fontFamily: 'var(--ihi-font-qris-body)',
+                    }}
+                  >
                     Mendukung seluruh aplikasi Mobile Banking &amp; E-Wallet di Indonesia
                   </p>
                 </div>
@@ -251,13 +310,17 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                       style={{
                         backgroundColor: 'var(--ihi-header-card-bg)',
                         color: 'var(--ihi-header-card-subtext)',
+                        fontFamily: 'var(--ihi-font-qris-heading)',
                       }}
                     >
                       {idx + 1}
                     </span>
                     <span
                       className="text-sm leading-relaxed"
-                      style={{ color: 'var(--ihi-text-secondary)' }}
+                      style={{
+                        color: 'var(--ihi-text-secondary)',
+                        fontFamily: 'var(--ihi-font-qris-body)',
+                      }}
                     >
                       {step}
                     </span>
@@ -269,7 +332,10 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
               <div className="mt-6">
                 <p
                   className="mb-2 text-[11px] font-bold uppercase tracking-wider"
-                  style={{ color: 'var(--ihi-text-muted)' }}
+                  style={{
+                    color: 'var(--ihi-text-muted)',
+                    fontFamily: 'var(--ihi-font-qris-body)',
+                  }}
                 >
                   Didukung oleh Aplikasi Pembayaran:
                 </p>
@@ -282,6 +348,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                         borderColor: 'var(--ihi-border-color)',
                         backgroundColor: 'var(--ihi-surface-bg)',
                         color: 'var(--ihi-text-primary)',
+                        fontFamily: 'var(--ihi-font-qris-body)',
                       }}
                     >
                       {app}
@@ -291,7 +358,10 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
               </div>
 
               {/* Security Note */}
-              <div className="ihi-glass-card mt-5 flex items-start gap-2.5 rounded-2xl p-4 text-xs leading-relaxed">
+              <div
+                className="ihi-glass-card mt-5 flex items-start gap-2.5 rounded-2xl p-4 text-xs leading-relaxed"
+                style={{ fontFamily: 'var(--ihi-font-qris-body)' }}
+              >
                 <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#0F9D76]" />
                 <span>{qris.note}</span>
               </div>
@@ -306,6 +376,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                   style={{
                     backgroundColor: 'var(--ihi-footer-card-btn-bg)',
                     color: 'var(--ihi-footer-card-btn-text)',
+                    fontFamily: 'var(--ihi-font-qris-body)',
                   }}
                 >
                   {qris.ctaUploadLabel}
@@ -320,6 +391,7 @@ export function PaymentQrisSection({ compact = false }: PaymentQrisSectionProps)
                   style={{
                     backgroundColor: 'var(--ihi-wa-btn-bg)',
                     color: 'var(--ihi-wa-btn-text)',
+                    fontFamily: 'var(--ihi-font-qris-body)',
                   }}
                 >
                   <MessageCircle className="h-4 w-4" />

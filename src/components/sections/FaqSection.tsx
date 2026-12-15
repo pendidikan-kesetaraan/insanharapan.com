@@ -20,17 +20,29 @@ export function FaqSection() {
         <div className="mx-auto max-w-2xl text-center">
           <p
             className="text-xs font-bold uppercase tracking-[0.22em]"
-            style={{ color: 'var(--ihi-accent-gold)' }}
+            style={{
+              color: 'var(--ihi-accent-gold)',
+              fontFamily: 'var(--ihi-font-faq-question)',
+            }}
           >
             {faq.eyebrow}
           </p>
           <h2
-            className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-            style={{ color: 'var(--ihi-text-primary)' }}
+            className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            style={{
+              color: 'var(--ihi-text-primary)',
+              fontFamily: 'var(--ihi-font-faq-heading)',
+            }}
           >
             {faq.title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ihi-text-secondary)' }}>
+          <p
+            className="mt-3 text-sm leading-relaxed sm:text-base"
+            style={{
+              color: 'var(--ihi-text-secondary)',
+              fontFamily: 'var(--ihi-font-faq-answer)',
+            }}
+          >
             {faq.subtitle}
           </p>
         </div>
@@ -55,6 +67,7 @@ export function FaqSection() {
                   style={{
                     backgroundColor: 'var(--ihi-faq-header-bg)',
                     color: 'var(--ihi-faq-header-text)',
+                    fontFamily: 'var(--ihi-font-faq-question)',
                   }}
                 >
                   <span className="text-sm font-bold leading-snug sm:text-base">
@@ -82,6 +95,7 @@ export function FaqSection() {
                           backgroundColor: 'var(--ihi-faq-body-bg)',
                           color: 'var(--ihi-faq-body-text)',
                           borderColor: 'var(--ihi-faq-border)',
+                          fontFamily: 'var(--ihi-font-faq-answer)',
                         }}
                       >
                         {item.answer}

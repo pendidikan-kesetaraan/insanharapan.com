@@ -13,6 +13,7 @@ import {
   Palette,
   Settings,
   ShieldCheck,
+  Type,
   Users,
   X,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { AdminLogin } from './AdminLogin';
 import { OverviewTab } from './OverviewTab';
 import { RegistrationsTab } from './RegistrationsTab';
+import { FontStudioTab } from './FontStudioTab';
 import { ThemeCustomizerTab } from './ThemeCustomizerTab';
 import { ContentEditorTab } from './ContentEditorTab';
 import { MediaManagerTab } from './MediaManagerTab';
@@ -32,18 +34,20 @@ import { AdminLivePreviewPane } from './AdminLivePreviewPane';
 type AdminTab =
   | 'overview'
   | 'registrations'
+  | 'fonts'
   | 'theme'
   | 'content'
   | 'media'
   | 'articles'
   | 'settings';
 
-const VISUAL_EDIT_TABS: AdminTab[] = ['theme', 'content', 'media', 'settings'];
+const VISUAL_EDIT_TABS: AdminTab[] = ['fonts', 'theme', 'content', 'media', 'settings'];
 
 const NAV_ITEMS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Ringkasan', icon: LayoutDashboard },
   { id: 'registrations', label: 'Data Pendaftar & Berkas', icon: Users },
-  { id: 'theme', label: 'Warna, Font & Desain', icon: Palette },
+  { id: 'fonts', label: 'Editor Font (Semua Teks)', icon: Type },
+  { id: 'theme', label: 'Warna & Desain Elemen', icon: Palette },
   { id: 'content', label: 'Edit Teks, Header & QRIS', icon: FileEdit },
   { id: 'media', label: 'Galeri & Ubah Gambar', icon: ImageIcon },
   { id: 'articles', label: 'Manajemen Artikel', icon: FileText },
@@ -53,7 +57,7 @@ const NAV_ITEMS: { id: AdminTab; label: string; icon: React.ComponentType<{ clas
 export function AdminDashboard() {
   const { refreshAll } = useSite();
   const [authed, setAuthed] = useState<boolean | null>(null);
-  const [activeTab, setActiveTab] = useState<AdminTab>('theme');
+  const [activeTab, setActiveTab] = useState<AdminTab>('fonts');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showSplitPreview, setShowSplitPreview] = useState(true);
 
@@ -253,6 +257,7 @@ export function AdminDashboard() {
             <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
               {/* Left Editor Column */}
               <div className="min-w-0 xl:col-span-6">
+                {activeTab === 'fonts' && <FontStudioTab />}
                 {activeTab === 'theme' && <ThemeCustomizerTab />}
                 {activeTab === 'content' && <ContentEditorTab />}
                 {activeTab === 'media' && <MediaManagerTab />}
@@ -272,6 +277,7 @@ export function AdminDashboard() {
                 <OverviewTab onNavigateTab={(tab) => setActiveTab(tab as AdminTab)} />
               )}
               {activeTab === 'registrations' && <RegistrationsTab />}
+              {activeTab === 'fonts' && <FontStudioTab />}
               {activeTab === 'theme' && <ThemeCustomizerTab />}
               {activeTab === 'content' && <ContentEditorTab />}
               {activeTab === 'media' && <MediaManagerTab />}

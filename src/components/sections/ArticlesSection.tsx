@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { SmartLink as Link } from '@/components/ui/SmartLink';
 import { ArrowRight, CalendarDays } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
+import { SmartLink as Link } from '@/components/ui/SmartLink';
 
 export function ArticlesSection() {
   const { config, articles, resolveAssetUrl } = useSite();
@@ -22,17 +22,29 @@ export function ArticlesSection() {
           <div className="max-w-2xl">
             <p
               className="text-xs font-bold uppercase tracking-[0.22em]"
-              style={{ color: 'var(--ihi-accent-gold)' }}
+              style={{
+                color: 'var(--ihi-accent-gold)',
+                fontFamily: 'var(--ihi-font-article-excerpt)',
+              }}
             >
               {config.articlesSection.eyebrow}
             </p>
             <h2
-              className="font-luxury-display mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
-              style={{ color: 'var(--ihi-text-primary)' }}
+              className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+              style={{
+                color: 'var(--ihi-text-primary)',
+                fontFamily: 'var(--ihi-font-articles-heading)',
+              }}
             >
               {config.articlesSection.title}
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed sm:text-base" style={{ color: 'var(--ihi-text-secondary)' }}>
+            <p
+              className="mt-2.5 text-sm leading-relaxed sm:text-base"
+              style={{
+                color: 'var(--ihi-text-secondary)',
+                fontFamily: 'var(--ihi-font-article-excerpt)',
+              }}
+            >
               {config.articlesSection.subtitle}
             </p>
           </div>
@@ -43,6 +55,7 @@ export function ArticlesSection() {
               backgroundColor: 'var(--ihi-secondary-btn-bg)',
               color: 'var(--ihi-secondary-btn-text)',
               border: '1px solid var(--ihi-secondary-btn-border)',
+              fontFamily: 'var(--ihi-font-article-excerpt)',
             }}
           >
             Semua Artikel
@@ -61,7 +74,10 @@ export function ArticlesSection() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <div className="flex items-center justify-between gap-2 text-xs">
+                <div
+                  className="flex items-center justify-between gap-2 text-xs"
+                  style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
+                >
                   <span
                     className="rounded-full px-3 py-1 font-bold"
                     style={{
@@ -77,19 +93,28 @@ export function ArticlesSection() {
                   </span>
                 </div>
                 <h3
-                  className="font-luxury-display mt-3.5 text-lg font-bold leading-snug sm:text-xl"
-                  style={{ color: 'var(--ihi-text-primary)' }}
+                  className="mt-3.5 text-lg font-bold leading-snug sm:text-xl"
+                  style={{
+                    color: 'var(--ihi-text-primary)',
+                    fontFamily: 'var(--ihi-font-article-title)',
+                  }}
                 >
                   {article.title}
                 </h3>
                 <p
                   className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed"
-                  style={{ color: 'var(--ihi-text-secondary)' }}
+                  style={{
+                    color: 'var(--ihi-text-secondary)',
+                    fontFamily: 'var(--ihi-font-article-excerpt)',
+                  }}
                 >
                   {article.excerpt}
                 </p>
               </div>
-              <div className="ihi-footer-card px-6 py-3.5">
+              <div
+                className="ihi-footer-card px-6 py-3.5"
+                style={{ fontFamily: 'var(--ihi-font-article-excerpt)' }}
+              >
                 <Link
                   href={`/artikel/detail?slug=${encodeURIComponent(article.slug)}`}
                   className="inline-flex items-center gap-1.5 text-sm font-bold"
