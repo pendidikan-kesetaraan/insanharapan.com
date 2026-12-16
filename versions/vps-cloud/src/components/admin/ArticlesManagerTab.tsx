@@ -259,6 +259,21 @@ export function ArticlesManagerTab() {
                 >
                   <Quote className="h-3.5 w-3.5" /> Quote
                 </button>
+                <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C9A24D] bg-[#FAF6EC] px-2.5 py-1 text-[11px] font-bold text-[#0B1F3A] hover:bg-[#F3DC9B]/40">
+                  <ImageIcon className="h-3.5 w-3.5" /> Sisipkan Foto
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      if (!f) return;
+                      const up = await uploadFile(f, 'media');
+                      insertHtmlSnippet(`<img src="${up.url}" alt="${f.name.replace(/\.[^.]+$/, '')}" />`);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
               </div>
             </div>
 

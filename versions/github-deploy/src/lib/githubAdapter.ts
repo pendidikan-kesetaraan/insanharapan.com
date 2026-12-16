@@ -192,6 +192,68 @@ function dehydrateFileRef(ref: UploadedFileRef | null): UploadedFileRef | null {
   return ref;
 }
 
+function hashDataUrlId(dataUrl: string): string {
+  let h = 2166136261;
+  const step = Math.max(1, Math.floor(dataUrl.length / 512));
+  for (let i = 0; i < dataUrl.length; i += step) {
+    h ^= dataUrl.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `idb_asset_${dataUrl.length}_${(h >>> 0).toString(36)}`;
+}
+
+async function dehydrateDeepDataUrls<T>(value: T): Promise<T> {
+  if (typeof value === 'string') {
+    if (value.startsWith('data:') && value.length > 512) {
+      const semiIdx = value.indexOf(';');
+      const mime = semiIdx > 5 ? value.slice(5, semiIdx) : 'image/jpeg';
+      const id = hashDataUrlId(value);
+      await saveBlobToIdb(id, value, mime, id);
+      return `idb://${id}` as unknown as T;
+    }
+    return value;
+  }
+  if (Array.isArray(value)) {
+    const arr = await Promise.all(value.map((item) => dehydrateDeepDataUrls(item)));
+    return arr as unknown as T;
+  }
+  if (value && typeof value === 'object') {
+    const entries = await Promise.all(
+      Object.entries(value as Record<string, unknown>).map(async ([k, v]) => [
+        k,
+        await dehydrateDeepDataUrls(v),
+      ])
+    );
+    return Object.fromEntries(entries) as T;
+  }
+  return value;
+}
+
+async function hydrateDeepIdbUrls<T>(value: T): Promise<T> {
+  if (typeof value === 'string') {
+    if (value.startsWith('idb://')) {
+      const id = value.slice('idb://'.length);
+      const dataUrl = await getBlobFromIdb(id);
+      return (dataUrl || '') as unknown as T;
+    }
+    return value;
+  }
+  if (Array.isArray(value)) {
+    const arr = await Promise.all(value.map((item) => hydrateDeepIdbUrls(item)));
+    return arr as unknown as T;
+  }
+  if (value && typeof value === 'object') {
+    const entries = await Promise.all(
+      Object.entries(value as Record<string, unknown>).map(async ([k, v]) => [
+        k,
+        await hydrateDeepIdbUrls(v),
+      ])
+    );
+    return Object.fromEntries(entries) as T;
+  }
+  return value;
+}
+
 function generateRegistrationCode(): string {
   const year = new Date().getFullYear();
   const rand = Math.floor(1000 + Math.random() * 9000);
@@ -220,7 +282,8 @@ export const githubAdapter: PersistenceAdapter = {
       }
     }
     const local = readLocal<Partial<SiteConfig> | null>(STORAGE_KEYS.config, null);
-    return mergeConfig(local);
+    const hydrated = local ? await hydrateDeepIdbUrls(local) : null;
+    return mergeConfig(hydrated);
   },
 
   async saveConfig(config: SiteConfig): Promise<SiteConfig> {
@@ -233,7 +296,8 @@ export const githubAdapter: PersistenceAdapter = {
         updated_at: next.updatedAt,
       });
     }
-    writeLocal(STORAGE_KEYS.config, next);
+    const compactForLocal = await dehydrateDeepDataUrls(next);
+    writeLocal(STORAGE_KEYS.config, compactForLocal);
     return next;
   },
 
@@ -262,7 +326,8 @@ export const githubAdapter: PersistenceAdapter = {
         }));
       }
     }
-    return readLocal<Article[]>(STORAGE_KEYS.articles, DEFAULT_ARTICLES);
+    const localArts = readLocal<Article[]>(STORAGE_KEYS.articles, DEFAULT_ARTICLES);
+    return hydrateDeepIdbUrls(localArts);
   },
 
   async saveArticle(article: Article): Promise<Article> {
@@ -285,10 +350,11 @@ export const githubAdapter: PersistenceAdapter = {
       });
     }
     const current = readLocal<Article[]>(STORAGE_KEYS.articles, DEFAULT_ARTICLES);
-    const exists = current.some((a) => a.id === article.id);
+    const compactArticle = await dehydrateDeepDataUrls(article);
+    const exists = current.some((a) => a.id === compactArticle.id);
     const updated = exists
-      ? current.map((a) => (a.id === article.id ? article : a))
-      : [article, ...current];
+      ? current.map((a) => (a.id === compactArticle.id ? compactArticle : a))
+      : [compactArticle, ...current];
     writeLocal(STORAGE_KEYS.articles, updated);
     return article;
   },

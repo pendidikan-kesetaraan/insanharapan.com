@@ -46,18 +46,18 @@ const VISUAL_EDIT_TABS: AdminTab[] = ['fonts', 'theme', 'content', 'media', 'set
 const NAV_ITEMS: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'overview', label: 'Ringkasan', icon: LayoutDashboard },
   { id: 'registrations', label: 'Data Pendaftar & Berkas', icon: Users },
+  { id: 'media', label: 'Ganti Foto & Galeri Gambar', icon: ImageIcon },
+  { id: 'content', label: 'Edit Foto, Teks & QRIS', icon: FileEdit },
   { id: 'fonts', label: 'Editor Font (Semua Teks)', icon: Type },
   { id: 'theme', label: 'Warna & Desain Elemen', icon: Palette },
-  { id: 'content', label: 'Edit Teks, Header & QRIS', icon: FileEdit },
-  { id: 'media', label: 'Galeri & Ubah Gambar', icon: ImageIcon },
-  { id: 'articles', label: 'Manajemen Artikel', icon: FileText },
+  { id: 'articles', label: 'Manajemen Artikel & Foto', icon: FileText },
   { id: 'settings', label: 'Layout & Backup JSON', icon: Settings },
 ];
 
 export function AdminDashboard() {
   const { refreshAll } = useSite();
   const [authed, setAuthed] = useState<boolean | null>(null);
-  const [activeTab, setActiveTab] = useState<AdminTab>('fonts');
+  const [activeTab, setActiveTab] = useState<AdminTab>('media');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showSplitPreview, setShowSplitPreview] = useState(true);
 

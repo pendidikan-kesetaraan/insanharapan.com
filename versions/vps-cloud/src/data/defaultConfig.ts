@@ -250,6 +250,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     ],
     heroImageUrl: '/images/hero-study.jpg',
     heroImageAlt: 'Peserta didik belajar online secara fleksibel di Insan Harapan Indonesia',
+    heroImageFit: 'cover',
+    heroBgImageUrl: '',
     heroImageOverlayText: 'Belajar Fleksibel Dari Mana Saja',
     heroCardTitle: 'Pendaftaran Gelombang 1 Dibuka',
     heroCardSubtitle: 'Program Paket A (SD), Paket B (SMP), dan Paket C (SMA)',

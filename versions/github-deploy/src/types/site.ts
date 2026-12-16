@@ -316,6 +316,8 @@ export interface SiteConfig {
     trustIndicators: string[];
     heroImageUrl: string;
     heroImageAlt: string;
+    heroImageFit?: 'cover' | 'contain';
+    heroBgImageUrl?: string;
     heroImageOverlayText: string;
     heroCardTitle: string;
     heroCardSubtitle: string;
