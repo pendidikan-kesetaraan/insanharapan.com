@@ -12,6 +12,7 @@ export function HeroSection() {
   const { hero } = config;
   const waUrl = buildWhatsAppUrl(hero.whatsappNumber, hero.whatsappMessage);
   const heroImg = resolveAssetUrl(hero.heroImageUrl || '/images/hero-study.jpg');
+  const heroBgImg = hero.heroBgImageUrl ? resolveAssetUrl(hero.heroBgImageUrl) : '';
 
   return (
     <section
@@ -21,6 +22,19 @@ export function HeroSection() {
         background: `linear-gradient(135deg, var(--ihi-hero-bg-start) 0%, var(--ihi-hero-bg-end) 100%)`,
       }}
     >
+      {heroBgImg ? (
+        <div className="pointer-events-none absolute inset-0">
+          <img
+            src={heroBgImg}
+            alt=""
+            className="h-full w-full object-cover"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ backgroundColor: 'var(--ihi-hero-overlay)' }}
+          />
+        </div>
+      ) : null}
       <div
         className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full opacity-20 blur-3xl"
         style={{ background: 'radial-gradient(circle, var(--ihi-accent-gold) 0%, transparent 70%)' }}
@@ -152,11 +166,13 @@ export function HeroSection() {
             className="lg:col-span-5"
           >
             <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-luxury-lg">
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-950/40">
                 <img
                   src={heroImg}
                   alt={hero.heroImageAlt}
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                  className={`h-full w-full transition-transform duration-700 hover:scale-105 ${
+                    hero.heroImageFit === 'contain' ? 'object-contain' : 'object-cover'
+                  }`}
                 />
                 <div
                   className="absolute inset-0"

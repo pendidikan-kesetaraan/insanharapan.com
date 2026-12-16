@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Check, Loader2, Plus, QrCode, Save, Trash2, Upload } from 'lucide-react';
+import { Check, Plus, Save, Trash2 } from 'lucide-react';
 import { useSite } from '@/context/SiteContext';
+import { AdminImageField } from './AdminImageField';
 import type { SiteConfig } from '@/types/site';
 
-type SectionEditorTab =
-  | 'header'
+export type SectionEditorTab =
   | 'hero'
+  | 'header'
   | 'about'
   | 'programs'
   | 'requirements'
@@ -21,73 +22,68 @@ type SectionEditorTab =
   | 'seo';
 
 export function ContentEditorTab() {
-  const { config, media, setLiveConfig, updateConfig, uploadFile, resolveAssetUrl } = useSite();
-  const [tab, setTab] = useState<SectionEditorTab>('qris');
+  const { config, setLiveConfig, updateConfig, setAdminPreviewFocus } = useSite();
+  const [tab, setTab] = useState<SectionEditorTab>('hero');
   const [saved, setSaved] = useState(false);
-  const [uploadingQris, setUploadingQris] = useState(false);
 
-  // Instant 0ms live update to side-by-side preview on every keystroke!
   const applyLive = (next: SiteConfig) => {
     setLiveConfig(next);
   };
 
-  const handleSave = async () => {
-    await updateConfig(config);
+  const commitAndFlash = async (next: SiteConfig) => {
+    await updateConfig(next);
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
 
-  const handleUploadQrisImage = async (file: File | undefined) => {
-    if (!file) return;
-    setUploadingQris(true);
-    try {
-      const uploaded = await uploadFile(file, 'media');
-      const next: SiteConfig = {
-        ...config,
-        qris: {
-          ...config.qris,
-          qrisImageUrl: uploaded.url,
-        },
-      };
-      await updateConfig(next);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2500);
-    } finally {
-      setUploadingQris(false);
-    }
+  const handleSave = async () => {
+    await commitAndFlash(config);
+  };
+
+  const handleSelectTab = (nextTab: SectionEditorTab) => {
+    setTab(nextTab);
+    if (nextTab === 'hero' || nextTab === 'header') setAdminPreviewFocus('home', 'beranda');
+    else if (nextTab === 'about') setAdminPreviewFocus('home', 'tentang');
+    else if (nextTab === 'programs') setAdminPreviewFocus('home', 'program');
+    else if (nextTab === 'requirements') setAdminPreviewFocus('home', 'persyaratan');
+    else if (nextTab === 'facilities') setAdminPreviewFocus('home', 'fasilitas');
+    else if (nextTab === 'testimonials') setAdminPreviewFocus('home', 'testimoni');
+    else if (nextTab === 'pricing') setAdminPreviewFocus('home', 'biaya');
+    else if (nextTab === 'qris') setAdminPreviewFocus('home', 'pembayaran');
+    else if (nextTab === 'faq') setAdminPreviewFocus('home', 'faq');
+    else if (nextTab === 'legal') setAdminPreviewFocus('legal', null);
+    else setAdminPreviewFocus('home', null);
   };
 
   const tabs: { id: SectionEditorTab; label: string }[] = [
+    { id: 'hero', label: 'Hero (Foto & Teks)' },
+    { id: 'header', label: 'Header & Logo' },
+    { id: 'about', label: 'Siapa Kami (Foto & Teks)' },
+    { id: 'programs', label: 'Program (Foto & Kartu)' },
+    { id: 'testimonials', label: 'Testimoni & Foto' },
     { id: 'qris', label: 'Pembayaran QRIS' },
-    { id: 'header', label: 'Header & Menu' },
-    { id: 'hero', label: 'Hero' },
-    { id: 'about', label: 'Siapa Kami' },
-    { id: 'programs', label: 'Program Pilihan' },
     { id: 'requirements', label: 'Persyaratan' },
     { id: 'facilities', label: 'Fasilitas' },
-    { id: 'testimonials', label: 'Testimoni' },
     { id: 'pricing', label: 'Biaya & Promo' },
     { id: 'faq', label: 'FAQ' },
     { id: 'legal', label: 'Privacy & Terms' },
     { id: 'footer', label: 'Footer & Kontak' },
-    { id: 'seo', label: 'SEO & Pixel' },
+    { id: 'seo', label: 'SEO & Gambar Share' },
   ];
 
   const inputCls =
     'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#C9A24D] focus:outline-none';
   const labelCls = 'mb-1 block text-xs font-bold uppercase tracking-wider text-slate-600';
 
-  const qrisImgSrc = config.qris.qrisImageUrl ? resolveAssetUrl(config.qris.qrisImageUrl) : '';
-
   return (
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
         <div>
           <h2 className="font-luxury-display text-lg font-bold text-slate-900 sm:text-xl">
-            Editor Teks, Header &amp; Panduan QRIS
+            Editor Foto, Teks, Header &amp; Panduan QRIS
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            Setiap ketikan langsung tampil real-time di <strong>Live Preview</strong> sebelah kanan. Klik Simpan untuk menyimpan permanen.
+            Ganti foto maupun teks di bagian mana pun — foto otomatis tersimpan saat diunggah dan langsung tampil di <strong>Live Preview</strong> sebelah kanan!
           </p>
         </div>
         <button
@@ -96,7 +92,7 @@ export function ContentEditorTab() {
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] px-5 py-2.5 text-xs font-bold text-[#F3DC9B] hover:bg-[#173966]"
         >
           {saved ? <Check className="h-4 w-4 text-emerald-400" /> : <Save className="h-4 w-4" />}
-          {saved ? 'Tersimpan Permanen!' : 'Simpan Perubahan'}
+          {saved ? 'Tersimpan Permanen!' : 'Simpan Perubahan Teks'}
         </button>
       </div>
 
@@ -106,116 +102,748 @@ export function ContentEditorTab() {
           <button
             key={t.id}
             type="button"
-            onClick={() => setTab(t.id)}
+            onClick={() => handleSelectTab(t.id)}
             className={`rounded-xl px-3 py-2 text-xs font-bold transition-colors ${
               tab === t.id
                 ? 'bg-[#0B1F3A] text-[#F3DC9B]'
                 : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
-            {t.id === 'qris' ? '★ ' : ''}
+            {t.id === 'qris' || t.id === 'hero' ? '★ ' : ''}
             {t.label}
           </button>
         ))}
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-        {tab === 'qris' && (
+        {/* ==================== HERO (FOTO & TEKS) ==================== */}
+        {tab === 'hero' && (
           <div className="space-y-5">
-            {/* Upload QRIS Image Card */}
-            <div className="rounded-2xl border-2 border-dashed border-[#C9A24D]/60 bg-[#FAF9F6] p-5">
-              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-                <div className="flex h-36 w-36 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
-                  {qrisImgSrc ? (
-                    <img
-                      src={qrisImgSrc}
-                      alt="Preview QRIS"
-                      className="h-full w-full object-contain"
-                    />
-                  ) : (
-                    <div className="text-center text-slate-400">
-                      <QrCode className="mx-auto h-10 w-10" />
-                      <span className="mt-1 block text-[10px] font-bold">Belum Ada QRIS</span>
-                    </div>
-                  )}
-                </div>
+            <AdminImageField
+              label="Foto Utama Hero (Bagian Kanan)"
+              helperText="Ganti foto utama di sebelah kanan Hero Section. Foto langsung tersimpan otomatis begitu diunggah."
+              value={config.hero.heroImageUrl}
+              defaultUrl="/images/hero-study.jpg"
+              onCommitUrl={(newUrl) =>
+                commitAndFlash({
+                  ...config,
+                  hero: { ...config.hero, heroImageUrl: newUrl },
+                })
+              }
+            />
 
-                <div className="min-w-0 flex-1 space-y-3">
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Gambar Kode QRIS Resmi Insan Harapan Indonesia
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Unggah gambar QRIS (PNG/JPG/WEBP). Gambar akan otomatis muncul di section <strong>Panduan Pembayaran QRIS</strong> di Landing Page dan halaman <strong>/daftar</strong>.
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#0B1F3A] px-4 py-2.5 text-xs font-bold text-[#F3DC9B] hover:bg-[#173966]">
-                      {uploadingQris ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Upload className="h-4 w-4" />
-                      )}
-                      {uploadingQris
-                        ? 'Mengunggah QRIS...'
-                        : qrisImgSrc
-                          ? 'Ganti Gambar QRIS'
-                          : 'Upload Gambar QRIS'}
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        className="hidden"
-                        onChange={(e) => handleUploadQrisImage(e.target.files?.[0])}
-                      />
-                    </label>
-
-                    {qrisImgSrc ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          applyLive({
-                            ...config,
-                            qris: { ...config.qris, qrisImageUrl: '' },
-                          })
-                        }
-                        className="inline-flex items-center gap-1 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-bold text-red-700 hover:bg-red-100"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                        Hapus QRIS
-                      </button>
-                    ) : null}
-                  </div>
-
-                  {media.length > 0 ? (
-                    <div>
-                      <label className="mb-1 block text-[11px] font-bold text-slate-500">
-                        Atau Pilih Gambar QRIS dari Galeri Media:
-                      </label>
-                      <select
-                        value={config.qris.qrisImageUrl}
-                        onChange={(e) =>
-                          applyLive({
-                            ...config,
-                            qris: { ...config.qris, qrisImageUrl: e.target.value },
-                          })
-                        }
-                        className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs"
-                      >
-                        <option value="">-- Belum memilih gambar --</option>
-                        {media.map((m) => (
-                          <option key={m.id} value={m.url}>
-                            {m.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  ) : null}
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5">
+              <span className="text-xs font-bold text-slate-700">
+                Mode Potongan Foto Utama Hero:
+              </span>
+              <div className="flex items-center gap-1.5">
+                {[
+                  { id: 'cover' as const, label: 'Penuh Proporsional (Cover)' },
+                  { id: 'contain' as const, label: 'Utuh Tanpa Terpotong (Contain)' },
+                ].map((opt) => {
+                  const active = (config.hero.heroImageFit || 'cover') === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() =>
+                        void commitAndFlash({
+                          ...config,
+                          hero: { ...config.hero, heroImageFit: opt.id },
+                        })
+                      }
+                      className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                        active
+                          ? 'bg-[#0B1F3A] text-[#F3DC9B]'
+                          : 'border border-slate-300 bg-white text-slate-700'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* QRIS Text Details */}
+            <AdminImageField
+              label="Gambar Latar Belakang Hero (Opsional)"
+              helperText="Jika diisi, gambar ini tampil di belakang seluruh latar Hero (diatur transparansi overlay-nya di menu Warna & Desain)."
+              value={config.hero.heroBgImageUrl || ''}
+              allowEmpty
+              onCommitUrl={(newUrl) =>
+                commitAndFlash({
+                  ...config,
+                  hero: { ...config.hero, heroBgImageUrl: newUrl },
+                })
+              }
+            />
+
+            <div className="grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
+              <div>
+                <label className={labelCls}>Teks Badge di Atas Foto Hero</label>
+                <input
+                  value={config.hero.heroImageOverlayText}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      hero: { ...config.hero, heroImageOverlayText: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Alt Text Foto Hero (SEO)</label>
+                <input
+                  value={config.hero.heroImageAlt}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      hero: { ...config.hero, heroImageAlt: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Judul Kartu Kaca Bawah Foto Hero</label>
+                <input
+                  value={config.hero.heroCardTitle}
+                  onChange={(e) =>
+                    applyLive({ ...config, hero: { ...config.hero, heroCardTitle: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Subjudul Kartu Kaca Bawah Foto Hero</label>
+                <input
+                  value={config.hero.heroCardSubtitle}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      hero: { ...config.hero, heroCardSubtitle: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Label Kotak Statistik Foto Hero</label>
+                <input
+                  value={config.hero.heroCardStatLabel}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      hero: { ...config.hero, heroCardStatLabel: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Nilai Kotak Statistik Foto Hero</label>
+                <input
+                  value={config.hero.heroCardStatValue}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      hero: { ...config.hero, heroCardStatValue: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+
+              <div>
+                <label className={labelCls}>Eyebrow (Selamat datang di)</label>
+                <input
+                  value={config.hero.eyebrow}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, eyebrow: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Brand Line</label>
+                <input
+                  value={config.hero.brandLine}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, brandLine: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Trust Badge</label>
+                <input
+                  value={config.hero.trustBadge}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, trustBadge: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Headline Utama (H1)</label>
+                <input
+                  value={config.hero.headline}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, headline: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Sub-headline</label>
+                <textarea
+                  rows={3}
+                  value={config.hero.subheadline}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, subheadline: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Label CTA Utama (WhatsApp)</label>
+                <input
+                  value={config.hero.primaryCtaLabel}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, primaryCtaLabel: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Label CTA Sekunder</label>
+                <input
+                  value={config.hero.secondaryCtaLabel}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, secondaryCtaLabel: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Nomor WhatsApp Konsultasi</label>
+                <input
+                  value={config.hero.whatsappNumber}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, whatsappNumber: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Template Pesan Otomatis WhatsApp</label>
+                <textarea
+                  rows={2}
+                  value={config.hero.whatsappMessage}
+                  onChange={(e) => applyLive({ ...config, hero: { ...config.hero, whatsappMessage: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>4 Poin Trust Bar (1 baris per poin)</label>
+                <textarea
+                  rows={4}
+                  value={config.hero.trustIndicators.join('\n')}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      hero: {
+                        ...config.hero,
+                        trustIndicators: e.target.value.split('\n').filter(Boolean),
+                      },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ==================== HEADER & LOGO ==================== */}
+        {tab === 'header' && (
+          <div className="space-y-5">
+            <AdminImageField
+              label="Logo Brand Header & Footer"
+              helperText="Upload gambar logo resmi (PNG transparan / JPG / SVG). Jika dikosongkan, otomatis menampilkan ikon toga emas luxury."
+              value={config.header.logoUrl}
+              allowEmpty
+              aspect="square"
+              onCommitUrl={(newUrl) =>
+                commitAndFlash({
+                  ...config,
+                  header: { ...config.header, logoUrl: newUrl },
+                })
+              }
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className={labelCls}>Judul Header / Brand Title</label>
+                <input
+                  value={config.header.brandTitle}
+                  onChange={(e) =>
+                    applyLive({ ...config, header: { ...config.header, brandTitle: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Sub-judul Header</label>
+                <input
+                  value={config.header.brandSubtitle}
+                  onChange={(e) =>
+                    applyLive({ ...config, header: { ...config.header, brandSubtitle: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Label Tombol Portal Siswa</label>
+                <input
+                  value={config.header.portalButtonLabel}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      header: { ...config.header, portalButtonLabel: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Label Tombol CTA Navbar</label>
+                <input
+                  value={config.header.ctaButtonLabel}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      header: { ...config.header, ctaButtonLabel: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+            </div>
+
+            <div className="border-t pt-4">
+              <div className="mb-3 flex items-center justify-between">
+                <span className={labelCls}>Daftar Item Menu Navigasi</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    applyLive({
+                      ...config,
+                      header: {
+                        ...config.header,
+                        navItems: [
+                          ...config.header.navItems,
+                          { id: `nav-${Date.now()}`, label: 'Menu Baru', href: '/#beranda' },
+                        ],
+                      },
+                    })
+                  }
+                  className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200"
+                >
+                  <Plus className="h-3.5 w-3.5" /> Tambah Menu
+                </button>
+              </div>
+              <div className="space-y-2">
+                {config.header.navItems.map((item, idx) => (
+                  <div key={item.id} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
+                    <input
+                      value={item.label}
+                      onChange={(e) => {
+                        const navItems = [...config.header.navItems];
+                        navItems[idx] = { ...item, label: e.target.value };
+                        applyLive({ ...config, header: { ...config.header, navItems } });
+                      }}
+                      placeholder="Label menu"
+                      className={`${inputCls} sm:col-span-5`}
+                    />
+                    <input
+                      value={item.href}
+                      onChange={(e) => {
+                        const navItems = [...config.header.navItems];
+                        navItems[idx] = { ...item, href: e.target.value };
+                        applyLive({ ...config, header: { ...config.header, navItems } });
+                      }}
+                      placeholder="URL tujuan (misal: /#program)"
+                      className={`${inputCls} sm:col-span-6`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        applyLive({
+                          ...config,
+                          header: {
+                            ...config.header,
+                            navItems: config.header.navItems.filter((_, i) => i !== idx),
+                          },
+                        })
+                      }
+                      className="flex items-center justify-center rounded-xl border border-red-200 text-red-600 hover:bg-red-50 sm:col-span-1"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ==================== SIAPA KAMI (FOTO & TEKS) ==================== */}
+        {tab === 'about' && (
+          <div className="space-y-5">
+            <AdminImageField
+              label="Foto Utama Section Siapa Kami"
+              helperText="Ganti foto kartu visual di sebelah kiri section Siapa Kami."
+              value={config.about.imageUrl}
+              defaultUrl="/images/about-study.jpg"
+              onCommitUrl={(newUrl) =>
+                commitAndFlash({
+                  ...config,
+                  about: { ...config.about, imageUrl: newUrl },
+                })
+              }
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className={labelCls}>Eyebrow</label>
+                <input
+                  value={config.about.eyebrow}
+                  onChange={(e) => applyLive({ ...config, about: { ...config.about, eyebrow: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Judul Section</label>
+                <input
+                  value={config.about.title}
+                  onChange={(e) => applyLive({ ...config, about: { ...config.about, title: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Judul Header Card Foto</label>
+                <input
+                  value={config.about.cardHeaderTitle}
+                  onChange={(e) =>
+                    applyLive({ ...config, about: { ...config.about, cardHeaderTitle: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Badge Kanan Header Card Foto</label>
+                <input
+                  value={config.about.cardHeaderBadge}
+                  onChange={(e) =>
+                    applyLive({ ...config, about: { ...config.about, cardHeaderBadge: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Teks Footer Card Foto</label>
+                <input
+                  value={config.about.cardFooterText}
+                  onChange={(e) =>
+                    applyLive({ ...config, about: { ...config.about, cardFooterText: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+            </div>
+            <div>
+              <label className={labelCls}>Paragraf Siapa Kami (pisahkan dengan baris kosong)</label>
+              <textarea
+                rows={7}
+                value={config.about.paragraphs.join('\n\n')}
+                onChange={(e) =>
+                  applyLive({
+                    ...config,
+                    about: {
+                      ...config.about,
+                      paragraphs: e.target.value
+                        .split(/\n\s*\n/)
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    },
+                  })
+                }
+                className={inputCls}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* ==================== PROGRAM PILIHAN (FOTO & KARTU) ==================== */}
+        {tab === 'programs' && (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className={labelCls}>Judul Pengantar Program</label>
+                <input
+                  value={config.programs.introTitle}
+                  onChange={(e) =>
+                    applyLive({ ...config, programs: { ...config.programs, introTitle: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Judul Daftar Program</label>
+                <input
+                  value={config.programs.listTitle}
+                  onChange={(e) =>
+                    applyLive({ ...config, programs: { ...config.programs, listTitle: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>Paragraf Pengantar (pisahkan baris kosong)</label>
+                <textarea
+                  rows={5}
+                  value={config.programs.introParagraphs.join('\n\n')}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      programs: {
+                        ...config.programs,
+                        introParagraphs: e.target.value
+                          .split(/\n\s*\n/)
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-5">
+              {config.programs.items.map((prog, idx) => {
+                const fallbackDefaults = [
+                  '/images/about-study.jpg',
+                  '/images/hero-study.jpg',
+                  '/images/article-future.jpg',
+                ];
+                return (
+                  <div
+                    key={prog.id}
+                    className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4"
+                  >
+                    <AdminImageField
+                      label={`Foto Sampul Kartu — ${prog.title}`}
+                      helperText="Ganti foto sampul kartu program ini, atau klik Hapus jika ingin kartu tampil tanpa foto."
+                      value={prog.image}
+                      defaultUrl={fallbackDefaults[idx] || '/images/hero-study.jpg'}
+                      allowEmpty
+                      onCommitUrl={(newUrl) => {
+                        const items = [...config.programs.items];
+                        items[idx] = { ...prog, image: newUrl };
+                        return commitAndFlash({
+                          ...config,
+                          programs: { ...config.programs, items },
+                        });
+                      }}
+                    />
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <div>
+                        <label className={labelCls}>Judul Kartu</label>
+                        <input
+                          value={prog.title}
+                          onChange={(e) => {
+                            const items = [...config.programs.items];
+                            items[idx] = { ...prog, title: e.target.value };
+                            applyLive({ ...config, programs: { ...config.programs, items } });
+                          }}
+                          className={inputCls}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Badge</label>
+                        <input
+                          value={prog.badge}
+                          onChange={(e) => {
+                            const items = [...config.programs.items];
+                            items[idx] = { ...prog, badge: e.target.value };
+                            applyLive({ ...config, programs: { ...config.programs, items } });
+                          }}
+                          className={inputCls}
+                        />
+                      </div>
+                      <div>
+                        <label className={labelCls}>Label Tombol CTA</label>
+                        <input
+                          value={prog.ctaLabel}
+                          onChange={(e) => {
+                            const items = [...config.programs.items];
+                            items[idx] = { ...prog, ctaLabel: e.target.value };
+                            applyLive({ ...config, programs: { ...config.programs, items } });
+                          }}
+                          className={inputCls}
+                        />
+                      </div>
+                      <div className="sm:col-span-3">
+                        <label className={labelCls}>Deskripsi Program</label>
+                        <textarea
+                          rows={2}
+                          value={prog.description}
+                          onChange={(e) => {
+                            const items = [...config.programs.items];
+                            items[idx] = { ...prog, description: e.target.value };
+                            applyLive({ ...config, programs: { ...config.programs, items } });
+                          }}
+                          className={inputCls}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* ==================== TESTIMONI & FOTO AVATAR ==================== */}
+        {tab === 'testimonials' && (
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex-1 pr-4">
+                <label className={labelCls}>Judul Section Testimoni</label>
+                <input
+                  value={config.testimonials.title}
+                  onChange={(e) =>
+                    applyLive({
+                      ...config,
+                      testimonials: { ...config.testimonials, title: e.target.value },
+                    })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  applyLive({
+                    ...config,
+                    testimonials: {
+                      ...config.testimonials,
+                      items: [
+                        ...config.testimonials.items,
+                        {
+                          id: `testi-${Date.now()}`,
+                          name: 'Peserta Baru',
+                          age: '21 Tahun',
+                          roleTag: 'Lulusan Paket C',
+                          quote: 'Tulis testimoni peserta di sini.',
+                          rating: 5,
+                          avatarUrl: '',
+                        },
+                      ],
+                    },
+                  })
+                }
+                className="mt-5 inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-bold hover:bg-slate-200"
+              >
+                <Plus className="h-3.5 w-3.5" /> Tambah Testimoni
+              </button>
+            </div>
+            {config.testimonials.items.map((item, idx) => (
+              <div key={item.id} className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <AdminImageField
+                  label={`Foto Profil Peserta — ${item.name}`}
+                  helperText="Upload foto asli peserta testimoni (opsional). Jika dikosongkan, otomatis menampilkan avatar inisial emas."
+                  value={item.avatarUrl}
+                  allowEmpty
+                  aspect="square"
+                  onCommitUrl={(newUrl) => {
+                    const items = [...config.testimonials.items];
+                    items[idx] = { ...item, avatarUrl: newUrl };
+                    return commitAndFlash({
+                      ...config,
+                      testimonials: { ...config.testimonials, items },
+                    });
+                  }}
+                />
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <input
+                    value={item.name}
+                    placeholder="Nama"
+                    onChange={(e) => {
+                      const items = [...config.testimonials.items];
+                      items[idx] = { ...item, name: e.target.value };
+                      applyLive({ ...config, testimonials: { ...config.testimonials, items } });
+                    }}
+                    className={inputCls}
+                  />
+                  <input
+                    value={item.age}
+                    placeholder="Usia"
+                    onChange={(e) => {
+                      const items = [...config.testimonials.items];
+                      items[idx] = { ...item, age: e.target.value };
+                      applyLive({ ...config, testimonials: { ...config.testimonials, items } });
+                    }}
+                    className={inputCls}
+                  />
+                  <div className="flex gap-2">
+                    <input
+                      value={item.roleTag}
+                      placeholder="Status / Lulusan"
+                      onChange={(e) => {
+                        const items = [...config.testimonials.items];
+                        items[idx] = { ...item, roleTag: e.target.value };
+                        applyLive({ ...config, testimonials: { ...config.testimonials, items } });
+                      }}
+                      className={inputCls}
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        applyLive({
+                          ...config,
+                          testimonials: {
+                            ...config.testimonials,
+                            items: config.testimonials.items.filter((_, i) => i !== idx),
+                          },
+                        })
+                      }
+                      className="rounded-xl border border-red-200 px-3 text-red-600 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  rows={3}
+                  value={item.quote}
+                  onChange={(e) => {
+                    const items = [...config.testimonials.items];
+                    items[idx] = { ...item, quote: e.target.value };
+                    applyLive({ ...config, testimonials: { ...config.testimonials, items } });
+                  }}
+                  className={inputCls}
+                />
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ==================== PEMBAYARAN QRIS ==================== */}
+        {tab === 'qris' && (
+          <div className="space-y-5">
+            <AdminImageField
+              label="Gambar Kode QRIS Resmi Insan Harapan Indonesia"
+              helperText="Upload gambar kode QRIS resmi (PNG/JPG/WEBP). Otomatis tampil di section Panduan Pembayaran QRIS pada Beranda & halaman Formulir Pendaftaran (/daftar)."
+              value={config.qris.qrisImageUrl}
+              allowEmpty
+              aspect="contain"
+              onCommitUrl={(newUrl) =>
+                commitAndFlash({
+                  ...config,
+                  qris: { ...config.qris, qrisImageUrl: newUrl },
+                })
+              }
+            />
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className={labelCls}>Eyebrow</label>
@@ -342,396 +970,7 @@ export function ContentEditorTab() {
           </div>
         )}
 
-        {tab === 'header' && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className={labelCls}>Judul Header / Brand Title</label>
-                <input
-                  value={config.header.brandTitle}
-                  onChange={(e) =>
-                    applyLive({ ...config, header: { ...config.header, brandTitle: e.target.value } })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Sub-judul Header</label>
-                <input
-                  value={config.header.brandSubtitle}
-                  onChange={(e) =>
-                    applyLive({ ...config, header: { ...config.header, brandSubtitle: e.target.value } })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Label Tombol Portal Siswa</label>
-                <input
-                  value={config.header.portalButtonLabel}
-                  onChange={(e) =>
-                    applyLive({
-                      ...config,
-                      header: { ...config.header, portalButtonLabel: e.target.value },
-                    })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Label Tombol CTA Navbar</label>
-                <input
-                  value={config.header.ctaButtonLabel}
-                  onChange={(e) =>
-                    applyLive({
-                      ...config,
-                      header: { ...config.header, ctaButtonLabel: e.target.value },
-                    })
-                  }
-                  className={inputCls}
-                />
-              </div>
-            </div>
-
-            <div className="border-t pt-4">
-              <div className="mb-3 flex items-center justify-between">
-                <span className={labelCls}>Daftar Item Menu Navigasi</span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    applyLive({
-                      ...config,
-                      header: {
-                        ...config.header,
-                        navItems: [
-                          ...config.header.navItems,
-                          { id: `nav-${Date.now()}`, label: 'Menu Baru', href: '/#beranda' },
-                        ],
-                      },
-                    })
-                  }
-                  className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-200"
-                >
-                  <Plus className="h-3.5 w-3.5" /> Tambah Menu
-                </button>
-              </div>
-              <div className="space-y-2">
-                {config.header.navItems.map((item, idx) => (
-                  <div key={item.id} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
-                    <input
-                      value={item.label}
-                      onChange={(e) => {
-                        const navItems = [...config.header.navItems];
-                        navItems[idx] = { ...item, label: e.target.value };
-                        applyLive({ ...config, header: { ...config.header, navItems } });
-                      }}
-                      placeholder="Label menu"
-                      className={`${inputCls} sm:col-span-5`}
-                    />
-                    <input
-                      value={item.href}
-                      onChange={(e) => {
-                        const navItems = [...config.header.navItems];
-                        navItems[idx] = { ...item, href: e.target.value };
-                        applyLive({ ...config, header: { ...config.header, navItems } });
-                      }}
-                      placeholder="URL tujuan (misal: /#program)"
-                      className={`${inputCls} sm:col-span-6`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        applyLive({
-                          ...config,
-                          header: {
-                            ...config.header,
-                            navItems: config.header.navItems.filter((_, i) => i !== idx),
-                          },
-                        })
-                      }
-                      className="flex items-center justify-center rounded-xl border border-red-200 text-red-600 hover:bg-red-50 sm:col-span-1"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {tab === 'hero' && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className={labelCls}>Eyebrow (Selamat datang di)</label>
-              <input
-                value={config.hero.eyebrow}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, eyebrow: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Brand Line</label>
-              <input
-                value={config.hero.brandLine}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, brandLine: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className={labelCls}>Trust Badge</label>
-              <input
-                value={config.hero.trustBadge}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, trustBadge: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className={labelCls}>Headline Utama (H1)</label>
-              <input
-                value={config.hero.headline}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, headline: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className={labelCls}>Sub-headline</label>
-              <textarea
-                rows={3}
-                value={config.hero.subheadline}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, subheadline: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Label CTA Utama (WhatsApp)</label>
-              <input
-                value={config.hero.primaryCtaLabel}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, primaryCtaLabel: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Label CTA Sekunder</label>
-              <input
-                value={config.hero.secondaryCtaLabel}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, secondaryCtaLabel: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Nomor WhatsApp Konsultasi</label>
-              <input
-                value={config.hero.whatsappNumber}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, whatsappNumber: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Judul Kartu Kaca Hero</label>
-              <input
-                value={config.hero.heroCardTitle}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, heroCardTitle: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className={labelCls}>Template Pesan Otomatis WhatsApp</label>
-              <textarea
-                rows={2}
-                value={config.hero.whatsappMessage}
-                onChange={(e) => applyLive({ ...config, hero: { ...config.hero, whatsappMessage: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className={labelCls}>4 Poin Trust Bar (1 baris per poin)</label>
-              <textarea
-                rows={4}
-                value={config.hero.trustIndicators.join('\n')}
-                onChange={(e) =>
-                  applyLive({
-                    ...config,
-                    hero: {
-                      ...config.hero,
-                      trustIndicators: e.target.value.split('\n').filter(Boolean),
-                    },
-                  })
-                }
-                className={inputCls}
-              />
-            </div>
-          </div>
-        )}
-
-        {tab === 'about' && (
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className={labelCls}>Eyebrow</label>
-                <input
-                  value={config.about.eyebrow}
-                  onChange={(e) => applyLive({ ...config, about: { ...config.about, eyebrow: e.target.value } })}
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Judul Section</label>
-                <input
-                  value={config.about.title}
-                  onChange={(e) => applyLive({ ...config, about: { ...config.about, title: e.target.value } })}
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Judul Header Card Visual</label>
-                <input
-                  value={config.about.cardHeaderTitle}
-                  onChange={(e) =>
-                    applyLive({ ...config, about: { ...config.about, cardHeaderTitle: e.target.value } })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Teks Footer Card Visual</label>
-                <input
-                  value={config.about.cardFooterText}
-                  onChange={(e) =>
-                    applyLive({ ...config, about: { ...config.about, cardFooterText: e.target.value } })
-                  }
-                  className={inputCls}
-                />
-              </div>
-            </div>
-            <div>
-              <label className={labelCls}>Paragraf Siapa Kami (pisahkan dengan baris kosong)</label>
-              <textarea
-                rows={7}
-                value={config.about.paragraphs.join('\n\n')}
-                onChange={(e) =>
-                  applyLive({
-                    ...config,
-                    about: {
-                      ...config.about,
-                      paragraphs: e.target.value
-                        .split(/\n\s*\n/)
-                        .map((s) => s.trim())
-                        .filter(Boolean),
-                    },
-                  })
-                }
-                className={inputCls}
-              />
-            </div>
-          </div>
-        )}
-
-        {tab === 'programs' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label className={labelCls}>Judul Pengantar Program</label>
-                <input
-                  value={config.programs.introTitle}
-                  onChange={(e) =>
-                    applyLive({ ...config, programs: { ...config.programs, introTitle: e.target.value } })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <div>
-                <label className={labelCls}>Judul Daftar Program</label>
-                <input
-                  value={config.programs.listTitle}
-                  onChange={(e) =>
-                    applyLive({ ...config, programs: { ...config.programs, listTitle: e.target.value } })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className={labelCls}>Paragraf Pengantar (pisahkan baris kosong)</label>
-                <textarea
-                  rows={5}
-                  value={config.programs.introParagraphs.join('\n\n')}
-                  onChange={(e) =>
-                    applyLive({
-                      ...config,
-                      programs: {
-                        ...config.programs,
-                        introParagraphs: e.target.value
-                          .split(/\n\s*\n/)
-                          .map((s) => s.trim())
-                          .filter(Boolean),
-                      },
-                    })
-                  }
-                  className={inputCls}
-                />
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              {config.programs.items.map((prog, idx) => (
-                <div key={prog.id} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <div>
-                      <label className={labelCls}>Judul Kartu</label>
-                      <input
-                        value={prog.title}
-                        onChange={(e) => {
-                          const items = [...config.programs.items];
-                          items[idx] = { ...prog, title: e.target.value };
-                          applyLive({ ...config, programs: { ...config.programs, items } });
-                        }}
-                        className={inputCls}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>Badge</label>
-                      <input
-                        value={prog.badge}
-                        onChange={(e) => {
-                          const items = [...config.programs.items];
-                          items[idx] = { ...prog, badge: e.target.value };
-                          applyLive({ ...config, programs: { ...config.programs, items } });
-                        }}
-                        className={inputCls}
-                      />
-                    </div>
-                    <div>
-                      <label className={labelCls}>Label Tombol CTA</label>
-                      <input
-                        value={prog.ctaLabel}
-                        onChange={(e) => {
-                          const items = [...config.programs.items];
-                          items[idx] = { ...prog, ctaLabel: e.target.value };
-                          applyLive({ ...config, programs: { ...config.programs, items } });
-                        }}
-                        className={inputCls}
-                      />
-                    </div>
-                    <div className="sm:col-span-3">
-                      <label className={labelCls}>Deskripsi Program</label>
-                      <textarea
-                        rows={2}
-                        value={prog.description}
-                        onChange={(e) => {
-                          const items = [...config.programs.items];
-                          items[idx] = { ...prog, description: e.target.value };
-                          applyLive({ ...config, programs: { ...config.programs, items } });
-                        }}
-                        className={inputCls}
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
+        {/* ==================== PERSYARATAN ==================== */}
         {tab === 'requirements' && (
           <div className="space-y-5">
             <div>
@@ -793,6 +1032,7 @@ export function ContentEditorTab() {
           </div>
         )}
 
+        {/* ==================== FASILITAS ==================== */}
         {tab === 'facilities' && (
           <div className="space-y-4">
             <div>
@@ -831,115 +1071,7 @@ export function ContentEditorTab() {
           </div>
         )}
 
-        {tab === 'testimonials' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex-1 pr-4">
-                <label className={labelCls}>Judul Section Testimoni</label>
-                <input
-                  value={config.testimonials.title}
-                  onChange={(e) =>
-                    applyLive({
-                      ...config,
-                      testimonials: { ...config.testimonials, title: e.target.value },
-                    })
-                  }
-                  className={inputCls}
-                />
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  applyLive({
-                    ...config,
-                    testimonials: {
-                      ...config.testimonials,
-                      items: [
-                        ...config.testimonials.items,
-                        {
-                          id: `testi-${Date.now()}`,
-                          name: 'Peserta Baru',
-                          age: '21 Tahun',
-                          roleTag: 'Lulusan Paket C',
-                          quote: 'Tulis testimoni peserta di sini.',
-                          rating: 5,
-                          avatarUrl: '',
-                        },
-                      ],
-                    },
-                  })
-                }
-                className="mt-5 inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-bold hover:bg-slate-200"
-              >
-                <Plus className="h-3.5 w-3.5" /> Tambah Testimoni
-              </button>
-            </div>
-            {config.testimonials.items.map((item, idx) => (
-              <div key={item.id} className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <input
-                    value={item.name}
-                    placeholder="Nama"
-                    onChange={(e) => {
-                      const items = [...config.testimonials.items];
-                      items[idx] = { ...item, name: e.target.value };
-                      applyLive({ ...config, testimonials: { ...config.testimonials, items } });
-                    }}
-                    className={inputCls}
-                  />
-                  <input
-                    value={item.age}
-                    placeholder="Usia"
-                    onChange={(e) => {
-                      const items = [...config.testimonials.items];
-                      items[idx] = { ...item, age: e.target.value };
-                      applyLive({ ...config, testimonials: { ...config.testimonials, items } });
-                    }}
-                    className={inputCls}
-                  />
-                  <div className="flex gap-2">
-                    <input
-                      value={item.roleTag}
-                      placeholder="Status / Lulusan"
-                      onChange={(e) => {
-                        const items = [...config.testimonials.items];
-                        items[idx] = { ...item, roleTag: e.target.value };
-                        applyLive({ ...config, testimonials: { ...config.testimonials, items } });
-                      }}
-                      className={inputCls}
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        applyLive({
-                          ...config,
-                          testimonials: {
-                            ...config.testimonials,
-                            items: config.testimonials.items.filter((_, i) => i !== idx),
-                          },
-                        })
-                      }
-                      className="rounded-xl border border-red-200 px-3 text-red-600 hover:bg-red-50"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-                <textarea
-                  rows={3}
-                  value={item.quote}
-                  onChange={(e) => {
-                    const items = [...config.testimonials.items];
-                    items[idx] = { ...item, quote: e.target.value };
-                    applyLive({ ...config, testimonials: { ...config.testimonials, items } });
-                  }}
-                  className={inputCls}
-                />
-              </div>
-            ))}
-          </div>
-        )}
-
+        {/* ==================== BIAYA & PROMO ==================== */}
         {tab === 'pricing' && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
@@ -1022,6 +1154,7 @@ export function ContentEditorTab() {
           </div>
         )}
 
+        {/* ==================== FAQ ==================== */}
         {tab === 'faq' && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -1085,6 +1218,7 @@ export function ContentEditorTab() {
           </div>
         )}
 
+        {/* ==================== LEGAL ==================== */}
         {tab === 'legal' && (
           <div className="space-y-6">
             <div>
@@ -1120,6 +1254,7 @@ export function ContentEditorTab() {
           </div>
         )}
 
+        {/* ==================== FOOTER ==================== */}
         {tab === 'footer' && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -1189,46 +1324,62 @@ export function ContentEditorTab() {
           </div>
         )}
 
+        {/* ==================== SEO & GAMBAR SHARE ==================== */}
         {tab === 'seo' && (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label className={labelCls}>SEO Meta Title</label>
-              <input
-                value={config.seo.metaTitle}
-                onChange={(e) => applyLive({ ...config, seo: { ...config.seo, metaTitle: e.target.value } })}
-                className={inputCls}
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className={labelCls}>SEO Meta Description</label>
-              <textarea
-                rows={3}
-                value={config.seo.metaDescription}
-                onChange={(e) =>
-                  applyLive({ ...config, seo: { ...config.seo, metaDescription: e.target.value } })
-                }
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Google Analytics 4 ID (G-XXXXXXXX)</label>
-              <input
-                value={config.seo.ga4Id}
-                onChange={(e) => applyLive({ ...config, seo: { ...config.seo, ga4Id: e.target.value } })}
-                placeholder="G-XXXXXXXXXX"
-                className={inputCls}
-              />
-            </div>
-            <div>
-              <label className={labelCls}>Meta Pixel ID</label>
-              <input
-                value={config.seo.metaPixelId}
-                onChange={(e) =>
-                  applyLive({ ...config, seo: { ...config.seo, metaPixelId: e.target.value } })
-                }
-                placeholder="123456789012345"
-                className={inputCls}
-              />
+          <div className="space-y-5">
+            <AdminImageField
+              label="Gambar Share Sosial Media & WhatsApp (OpenGraph)"
+              helperText="Gambar preview saat link website dibagikan di WhatsApp, Facebook, atau Twitter/X."
+              value={config.seo.ogImage}
+              defaultUrl="/images/hero-study.jpg"
+              onCommitUrl={(newUrl) =>
+                commitAndFlash({
+                  ...config,
+                  seo: { ...config.seo, ogImage: newUrl },
+                })
+              }
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label className={labelCls}>SEO Meta Title</label>
+                <input
+                  value={config.seo.metaTitle}
+                  onChange={(e) => applyLive({ ...config, seo: { ...config.seo, metaTitle: e.target.value } })}
+                  className={inputCls}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={labelCls}>SEO Meta Description</label>
+                <textarea
+                  rows={3}
+                  value={config.seo.metaDescription}
+                  onChange={(e) =>
+                    applyLive({ ...config, seo: { ...config.seo, metaDescription: e.target.value } })
+                  }
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Google Analytics 4 ID (G-XXXXXXXX)</label>
+                <input
+                  value={config.seo.ga4Id}
+                  onChange={(e) => applyLive({ ...config, seo: { ...config.seo, ga4Id: e.target.value } })}
+                  placeholder="G-XXXXXXXXXX"
+                  className={inputCls}
+                />
+              </div>
+              <div>
+                <label className={labelCls}>Meta Pixel ID</label>
+                <input
+                  value={config.seo.metaPixelId}
+                  onChange={(e) =>
+                    applyLive({ ...config, seo: { ...config.seo, metaPixelId: e.target.value } })
+                  }
+                  placeholder="123456789012345"
+                  className={inputCls}
+                />
+              </div>
             </div>
           </div>
         )}
