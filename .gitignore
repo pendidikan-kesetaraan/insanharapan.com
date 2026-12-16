@@ -11,3 +11,4 @@ out/
 .DS_Store
 **/storage/uploads/*
 !**/storage/uploads/.gitkeep
+*.zip

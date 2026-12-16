@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.production.local
+*.log
+*.tsbuildinfo
+prisma/*.db
+prisma/*.db-journal
+.DS_Store
+storage/uploads/*
+!storage/uploads/.gitkeep
+*.zip
