@@ -1,4 +1,4 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import { SignJWT, jwtVerify } from 'jose';
 import bcrypt from 'bcryptjs';
 import { prisma } from './prisma';
@@ -52,10 +52,20 @@ export async function verifyAdminSession(): Promise<{ sub: string; email: string
 
 export async function setAdminCookie(token: string): Promise<void> {
   const cookieStore = await cookies();
+  const hdrs = await headers();
+  const forwardedProto = hdrs.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  const mode = (process.env.COOKIE_SECURE || 'auto').toLowerCase();
+  const isSecure =
+    mode === 'true'
+      ? true
+      : mode === 'false'
+        ? false
+        : forwardedProto === 'https';
+
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production' && process.env.COOKIE_SECURE !== 'false',
+    secure: isSecure,
     path: '/',
     maxAge: 60 * 60 * 24 * 7,
   });

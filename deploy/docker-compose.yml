@@ -8,10 +8,13 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     env_file:
-      - ../.env
+      - path: ../.env
+        required: false
     environment:
       NODE_ENV: production
+      DATABASE_URL: ${DATABASE_URL:-file:/app/prisma/dev.db}
       UPLOAD_DIR: /app/storage/uploads
+      COOKIE_SECURE: ${COOKIE_SECURE:-auto}
     volumes:
       - insanharapan_uploads:/app/storage/uploads
       - insanharapan_sqlite:/app/prisma
